@@ -109,13 +109,15 @@ G.makeRing=function(images,opt){opt=opt||{};PH=opt.phase;
     var sec = document.getElementById('luzRing'); if (!sec) return;
     var box = sec.querySelector('.lr-stage'), fb = sec.querySelector('.lr-fallback');
     var ims = [], ring = null, cur = 0, target = 0, raf = 0, vis = false, lastKey = '', lastW = 0, lastH = 0;
-    var A0 = -0.35, SPAN = Math.PI * 1.1;              // about 200 degrees while the section crosses the screen
+    var A0 = -0.35, SPAN = Math.PI * 1.1;
+    /* ring order: Shopify sits at the front when the section is centred, Zendesk, Gmail, WhatsApp, Messenger and Slack beside it (Berley, Nov 28) */
+    var ORDER = [15, 10, 1, 16, 13, 7, 9, 2, 0, 3, 4, 14, 5, 12, 8, 11, 6, 17, 19, 18];              // about 200 degrees while the section crosses the screen
     function fallback(e) { sec.classList.add('lr-off'); try { console.warn('[luz-ring] fallback', e); } catch (_) {} }
     function load(i) { return new Promise(function (ok, no) { var im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.onload = function () { ok(im); }; im.onerror = no; im.src = BASE + 'assets/ring/' + (i < 10 ? '0' : '') + i + '.webp'; }); }
-    Promise.all(Array.from({ length: 20 }, function (_, i) { return load(i); })).then(function (list) {
+    Promise.all(ORDER.map(function (f) { return load(f); })).then(function (list) {
       /* WebGL 1 only mipmaps power-of-two textures, so each 768 px card is redrawn at 1024 px (same as the film) */
       var pot = list.map(function (im) { var c = document.createElement('canvas'); c.width = c.height = 1024; var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, 1024, 1024); return c; });
-      try { ring = window.makeRing(pot, { phase: [0, 0, 0, 0] }); } catch (e) { ring = null; try { console.warn('[luz-ring] init', e); } catch (_) {} }
+      try { ring = window.makeRing(pot, { phase: [0, 0, 0, 0], style: { gW: 0.2, gDis: 0.3, gSoft: 0.2, gRef: 0.4, gHi: 0.2, gBulge: 0.25, depth: 0.08 } }); } catch (e) { ring = null; try { console.warn('[luz-ring] init', e); } catch (_) {} }
       if (!ring) return fallback();
       ring.canvas.className = 'lr-cv'; ring.canvas.setAttribute('aria-hidden', 'true'); box.insertBefore(ring.canvas, box.firstChild);
       sec.classList.add('lr-on'); measure(); cur = target; paint(true);
