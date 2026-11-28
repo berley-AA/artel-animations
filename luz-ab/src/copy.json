@@ -1065,5 +1065,17 @@
   "fr": "<section id=\"luzRing\" aria-label=\"Connectée à votre boutique et à vos outils.\"><div class=\"lr-stage\"><div class=\"lr-copy\"><h2 data-m=\"up\">Connectée à votre boutique et à vos outils.</h2><div class=\"lr-fallback\" aria-hidden=\"true\"><img src=\"assets/ring/00.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/03.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/02.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/04.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/09.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/07.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/14.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/05.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/13.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/12.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/16.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/08.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/01.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/11.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/10.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/06.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/15.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/17.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/19.webp\" alt=\"\" loading=\"lazy\"><img src=\"assets/ring/18.webp\" alt=\"\" loading=\"lazy\"></div></div></div></section><script src=\"js/luz-ring.js\" defer></script>",
   "en-bf": "",
   "fr-bf": ""
+ },
+ "trust.11": {
+  "en": "",
+  "fr": "",
+  "en-bf": "<section id=\"luzShow\" aria-label=\"Luz in every store\"></section>",
+  "fr-bf": "<section id=\"luzShow\" aria-label=\"Luz in every store\"></section>"
+ },
+ "trust.12": {
+  "en": "\n\n<section id=\"luzShow\" aria-label=\"Luz in every store\"></section>",
+  "fr": "\n\n<section id=\"luzShow\" aria-label=\"Luz in every store\"></section>",
+  "en-bf": "",
+  "fr-bf": ""
  }
 }
