@@ -308,16 +308,22 @@
   "fr": "« …plusieurs jours de retard sur les courriels, le téléphone… »"
  },
  "words.5": {
-  "en": "“Since we added the Ava chatbot on the website, we’ve seen a good usage rate and ",
-  "fr": "« Depuis l’ajout du chatbot Ava sur le site, il est bien utilisé et "
+  "en": "“We’re ",
+  "fr": "« On n’a plus ",
+  "en-bf": "“Since we added the Ava chatbot on the website, we’ve seen a good usage rate and ",
+  "fr-bf": "« Depuis l’ajout du chatbot Ava sur le site, il est bien utilisé et "
  },
  "words.6": {
-  "en": "more tickets being handled by the automated AI solution",
-  "fr": "l’IA règle elle-même de plus en plus de demandes"
+  "en": "no longer days behind on email",
+  "fr": "des jours de retard sur nos courriels",
+  "en-bf": "more tickets being handled by the automated AI solution",
+  "fr-bf": "l’IA règle elle-même de plus en plus de demandes"
  },
  "words.7": {
-  "en": ". I’d recommend it for anyone looking for a similar experience.”",
-  "fr": ". Je le recommande à quiconque cherche une expérience semblable. »"
+  "en": ".”",
+  "fr": ". »",
+  "en-bf": ". I’d recommend it for anyone looking for a similar experience.”",
+  "fr-bf": ". Je le recommande à quiconque cherche une expérience semblable. »"
  },
  "words.8": {
   "en": "Co-founder",
