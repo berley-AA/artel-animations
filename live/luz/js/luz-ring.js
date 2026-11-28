@@ -117,7 +117,7 @@ G.makeRing=function(images,opt){opt=opt||{};PH=opt.phase;
     Promise.all(ORDER.map(function (f) { return load(f); })).then(function (list) {
       /* WebGL 1 only mipmaps power-of-two textures, so each 768 px card is redrawn at 1024 px (same as the film) */
       var pot = list.map(function (im) { var c = document.createElement('canvas'); c.width = c.height = 1024; var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, 1024, 1024); return c; });
-      try { ring = window.makeRing(pot, { phase: [0, 0, 0, 0], style: { gW: 0.2, gDis: 0.3, gSoft: 0.2, gRef: 0.4, gHi: 0.2, gBulge: 0.25, depth: 0.08 } }); } catch (e) { ring = null; try { console.warn('[luz-ring] init', e); } catch (_) {} }
+      try { ring = window.makeRing(pot, { phase: [0, 0, 0, 0], style: { gW: 0.13, gDis: 0.15, gSoft: 0.1, gRef: 0.25, gHi: 0.1, gBulge: 0.15, depth: 0.05 } }); } catch (e) { ring = null; try { console.warn('[luz-ring] init', e); } catch (_) {} }
       if (!ring) return fallback();
       ring.canvas.className = 'lr-cv'; ring.canvas.setAttribute('aria-hidden', 'true'); box.insertBefore(ring.canvas, box.firstChild);
       sec.classList.add('lr-on'); measure(); cur = target; paint(true);
