@@ -110,12 +110,12 @@ G.makeRing=function(images,opt){opt=opt||{};PH=opt.phase;
     var box = sec.querySelector('.lr-stage'), fb = sec.querySelector('.lr-fallback');
     var ims = [], ring = null, cur = 0, target = 0, raf = 0, vis = false, lastKey = '', lastW = 0, lastH = 0;
     var A0 = -0.35, SPAN = Math.PI * 1.1;              // about 200 degrees while the section crosses the screen
-    function fallback() { sec.classList.add('lr-off'); }
-    function load(i) { return new Promise(function (ok, no) { var im = new Image(); im.decoding = 'async'; im.onload = function () { ok(im); }; im.onerror = no; im.src = BASE + 'assets/ring/' + (i < 10 ? '0' : '') + i + '.webp'; }); }
+    function fallback(e) { sec.classList.add('lr-off'); try { console.warn('[luz-ring] fallback', e); } catch (_) {} }
+    function load(i) { return new Promise(function (ok, no) { var im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.onload = function () { ok(im); }; im.onerror = no; im.src = BASE + 'assets/ring/' + (i < 10 ? '0' : '') + i + '.webp'; }); }
     Promise.all(Array.from({ length: 20 }, function (_, i) { return load(i); })).then(function (list) {
       /* WebGL 1 only mipmaps power-of-two textures, so each 768 px card is redrawn at 1024 px (same as the film) */
       var pot = list.map(function (im) { var c = document.createElement('canvas'); c.width = c.height = 1024; var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, 1024, 1024); return c; });
-      try { ring = window.makeRing(pot, { phase: [0, 0, 0, 0] }); } catch (e) { ring = null; }
+      try { ring = window.makeRing(pot, { phase: [0, 0, 0, 0] }); } catch (e) { ring = null; try { console.warn('[luz-ring] init', e); } catch (_) {} }
       if (!ring) return fallback();
       ring.canvas.className = 'lr-cv'; ring.canvas.setAttribute('aria-hidden', 'true'); box.insertBefore(ring.canvas, box.firstChild);
       sec.classList.add('lr-on'); measure(); cur = target; paint(true);
@@ -127,7 +127,7 @@ G.makeRing=function(images,opt){opt=opt||{};PH=opt.phase;
       var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(w * dpr), H = Math.round(h * dpr), key = w < 700 ? '45' : '169';
       if (!force && Math.abs(target - cur) < 0.0005 && W === lastW && H === lastH && key === lastKey) return;
       lastW = W; lastH = H; lastKey = key;
-      try { ring.draw(0, W, H, { key: key, angle: cur }); } catch (e) { fallback(); ring = null; }
+      try { ring.draw(0, W, H, { key: key, angle: cur }); } catch (e) { fallback(e); ring = null; }
     }
     function tick() { raf = 0; if (!vis) return; cur += (target - cur) * 0.14; if (Math.abs(target - cur) < 0.0005) cur = target; paint(); if (cur !== target) raf = requestAnimationFrame(tick); }
     function kick() { if (raf || !vis) return; raf = requestAnimationFrame(tick); }
