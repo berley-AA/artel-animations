@@ -17,3 +17,11 @@
 }
 @media (prefers-reduced-transparency:reduce){.aa-buy{background:#E8E8ED!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){.aa-buy-b{transition:none}.aa-buy-b:active{transform:none}}
+/* Nov 28 (Berley): no price in the hero. The capsule holds one button, "See if my store qualifies", on every screen size. */
+.aa-buy-p:empty{display:none}
+.aa-buy{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;min-height:0!important}
+@media (max-width:1068px){
+  .aa-buy{flex:0 0 auto!important;margin:8px 0 0!important;padding:0!important;min-height:0!important;justify-content:flex-start}
+  .aa-buy-b{min-height:44px!important;padding:0 21px!important;font-size:17px!important}
+  .aa-buy-b::after{content:none}
+}

@@ -1,0 +1,41 @@
+/* Nov 28 2026: logo ring, case studies, questions (Luz page only) */
+#luzRing{padding:clamp(64px,10vh,120px) clamp(20px,4vw,64px);box-sizing:border-box}
+#luzRing .lr-stage{position:relative;max-width:1240px;margin:0 auto;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#F5F5F7}
+@media (max-width:699px){#luzRing .lr-stage{aspect-ratio:4/5;border-radius:20px}}
+#luzRing .lr-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#luzRing .lr-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:0 12%;pointer-events:none}
+#luzRing h2{margin:0;font-weight:600;letter-spacing:-0.02em;line-height:1.05;font-size:clamp(28px,3.6vw,52px);color:#1D1D1F;max-width:13ch;text-wrap:balance}
+#luzRing .lr-copy p{margin:0;font-size:17px;line-height:1.45;color:#515154;max-width:34ch;text-wrap:pretty}
+#luzRing .lr-fallback{display:none}
+#luzRing.lr-off .lr-stage{aspect-ratio:auto;padding:48px 24px;display:flex;flex-direction:column;align-items:center;gap:28px}
+#luzRing.lr-off .lr-copy{position:static;padding:0}
+#luzRing.lr-off .lr-fallback{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:760px}
+#luzRing.lr-off .lr-fallback img{width:56px;height:56px;border-radius:50%;background:#fff}
+.aa-cases{padding:clamp(64px,10vh,120px) clamp(20px,4vw,64px);box-sizing:border-box}
+.aa-cases-in{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+.aa-cases h2,.aa-faq h2{margin:0;font-weight:600;letter-spacing:-0.02em;line-height:1.07;font-size:clamp(36px,4vw,56px);color:#1D1D1F}
+.aa-cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:760px){.aa-cases-grid{grid-template-columns:1fr}}
+.aa-case{display:flex;flex-direction:column;background:#FFFFFF;border-radius:24px;padding:10px;text-decoration:none;color:#1D1D1F;transition:transform 160ms cubic-bezier(.22,1,.36,1)}
+.aa-case:active{transform:scale(.98)}
+.aa-case:focus-visible{outline:2px solid #1D1D1F;outline-offset:4px}
+.aa-case video{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:#E8E8ED;display:block}
+.aa-case-body{display:flex;flex-direction:column;gap:10px;padding:20px 14px 16px}
+.aa-case-body img{height:26px;width:auto;align-self:flex-start;object-fit:contain}
+.aa-case-body h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-0.01em;line-height:1.2}
+.aa-case-body p{margin:0;font-size:17px;line-height:1.45;color:#515154;text-wrap:pretty}
+.aa-case-body span{margin-top:4px;font-size:17px;color:#1D1D1F;text-decoration:underline;text-underline-offset:.2em}
+@media (prefers-reduced-motion:reduce){.aa-case{transition:none}.aa-case:active{transform:none}}
+.aa-faq{padding:clamp(64px,10vh,120px) clamp(20px,4vw,64px) 0;box-sizing:border-box}
+.aa-faq-in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.aa-faq-list{border-top:1px solid rgba(0,0,0,.1)}
+.aa-faq details{border-bottom:1px solid rgba(0,0,0,.1)}
+.aa-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:20px 0;font-size:19px;font-weight:600;line-height:1.3;color:#1D1D1F;letter-spacing:-0.01em}
+.aa-faq summary::-webkit-details-marker{display:none}
+.aa-faq summary:focus-visible{outline:2px solid #1D1D1F;outline-offset:4px;border-radius:4px}
+.aa-faq summary i{flex:0 0 auto;width:20px;height:20px;position:relative;transition:transform 250ms cubic-bezier(.22,1,.36,1)}
+.aa-faq summary i::before,.aa-faq summary i::after{content:"";position:absolute;left:3px;right:3px;top:9px;height:1.5px;background:#1D1D1F;border-radius:1px}
+.aa-faq summary i::after{transform:rotate(90deg)}
+.aa-faq details[open] summary i{transform:rotate(45deg)}
+.aa-faq details p{margin:0 0 22px;font-size:17px;line-height:1.5;color:#515154;max-width:62ch;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.aa-faq summary i{transition:none}}
