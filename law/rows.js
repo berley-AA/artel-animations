@@ -15,3 +15,9 @@ if(cs&&/#aa-results$/.test(h)&&l){var fr=/^\/fr-ca/.test(location.pathname);l.te
 if(!pr&&/#process$/.test(h)){var li=a.closest('li')||a;li.parentNode&&li.parentNode.removeChild(li)}});
 [].forEach.call(D.querySelectorAll('.an-list'),function(ul){[].forEach.call(ul.querySelectorAll('.an-num'),function(n,i){n.textContent='0'+(i+1)})})}
 function run(){sync();setTimeout(sync,800);setTimeout(sync,2500)}D.readyState!='loading'?run():D.addEventListener('DOMContentLoaded',run)})();
+
+/* Dec 3: French for the homepage short case studies (links and "Summarize with" row). Only acts where they exist. */
+(function(){var D=document;function fr(){if(!/^\/fr-ca(\/|$)/.test(location.pathname))return;
+[].forEach.call(D.querySelectorAll('.hp-cs-read'),function(a){a.textContent='Lire leur histoire';var h=a.getAttribute('href')||'';if(/^\/(?!fr-ca)/.test(h))a.setAttribute('href','/fr-ca'+h)});
+[].forEach.call(D.querySelectorAll('.hp-cs-ai-l'),function(s){s.textContent='Résumer avec'})}
+D.readyState!='loading'?fr():D.addEventListener('DOMContentLoaded',fr)})();
