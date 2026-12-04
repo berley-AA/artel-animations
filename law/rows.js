@@ -6,16 +6,6 @@ w('.lw-dot','\u25cb 0'+(4+i));w('.lw-year',t[0]);w('.lw-sys',t[1]);w('.lw-eng',t
 const n5=()=>{const s=D.getElementById('aa-results');if(!s)return;const w=D.createTreeWalker(s,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(/^\s*0?4\s+(builds|projets|r\u00e9alisations|mandats)\s*$/i.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/0?4/,'05')};
 D.readyState!='loading'?(go(),n5()):D.addEventListener('DOMContentLoaded',()=>{go();n5()})})();
 
-/* Dec 3 (Berley): the slide-out menu follows the main navbar. When the navbar says "Case studies" (staging after the
-   Dec 3 edit, live once published), the menu says it too, and Process leaves the menu when it leaves the navbar. */
-(function(){var D=document;function sync(){var links=[].slice.call(D.querySelectorAll('.nav-link'));if(!links.length)return;
-var txt=links.map(function(a){return (a.textContent||'').replace(/(.)\1/g,'$1')}).join('|');var cs=/Case\s+studies|\u00c9tudes\s+de\s+cas/i.test(txt),pr=/Process/i.test(txt);
-[].forEach.call(D.querySelectorAll('.an-item'),function(a){var h=a.getAttribute('href')||'',l=a.querySelector('.an-lbl');
-if(cs&&/#aa-results$/.test(h)&&l){var fr=/^\/fr-ca/.test(location.pathname);l.textContent=fr?'Études de cas':'Case studies';a.setAttribute('data-en','Case studies');a.setAttribute('data-fr','Études de cas')}
-if(!pr&&/#process$/.test(h)){var li=a.closest('li')||a;li.parentNode&&li.parentNode.removeChild(li)}});
-[].forEach.call(D.querySelectorAll('.an-list'),function(ul){[].forEach.call(ul.querySelectorAll('.an-num'),function(n,i){n.textContent='0'+(i+1)})})}
-function run(){sync();setTimeout(sync,800);setTimeout(sync,2500)}D.readyState!='loading'?run():D.addEventListener('DOMContentLoaded',run)})();
-
 /* Dec 3: French for the homepage short case studies (links and "Summarize with" row). Only acts where they exist. */
 (function(){var D=document;function fr(){if(!/^\/fr-ca(\/|$)/.test(location.pathname))return;
 [].forEach.call(D.querySelectorAll('.hp-cs-read'),function(a){a.textContent='Lire leur histoire';var h=a.getAttribute('href')||'';if(/^\/(?!fr-ca)/.test(h))a.setAttribute('href','/fr-ca'+h)});
