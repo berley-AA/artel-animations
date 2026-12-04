@@ -21,3 +21,10 @@ function run(){sync();setTimeout(sync,800);setTimeout(sync,2500)}D.readyState!='
 [].forEach.call(D.querySelectorAll('.hp-cs-read'),function(a){a.textContent='Lire leur histoire';var h=a.getAttribute('href')||'';if(/^\/(?!fr-ca)/.test(h))a.setAttribute('href','/fr-ca'+h)});
 [].forEach.call(D.querySelectorAll('.hp-cs-ai-l'),function(s){s.textContent='Résumer avec'})}
 D.readyState!='loading'?fr():D.addEventListener('DOMContentLoaded',fr)})();
+
+/* Dec 3: homepage Process section now holds two short case studies (staging first). Show the link + summarize row
+   (an older rule hides extra divs there) and fix the strip labels, only once the section holds the case studies. */
+(function(){var D=document;function cs(){var s=D.getElementById('process');if(!s||!/Montreal Weights/.test(s.textContent))return;var fr=/^\/fr-ca(\/|$)/.test(location.pathname);
+if(!D.getElementById('hpCsCss')){var st=D.createElement('style');st.id='hpCsCss';st.textContent='html body #process .div-block-explanation > div.hp-cs-more{display:flex!important}';D.head.appendChild(st)}
+[].forEach.call(s.querySelectorAll('.u-strip span'),function(sp){var t=sp.textContent.trim();if(/^—\s*(Process|Processus)$/i.test(t))sp.textContent=fr?'— Études de cas':'— Case studies';else if(/^0?4\s+(steps|étapes)$/i.test(t))sp.textContent=fr?'02 histoires':'02 stories'})}
+function run(){cs();setTimeout(cs,800);setTimeout(cs,2500);setTimeout(cs,5000)}D.readyState!='loading'?run():D.addEventListener('DOMContentLoaded',run)})();
