@@ -28,11 +28,3 @@ D.readyState!='loading'?fr():D.addEventListener('DOMContentLoaded',fr)})();
 if(!D.getElementById('hpCsCss')){var st=D.createElement('style');st.id='hpCsCss';st.textContent='html body #process .div-block-explanation > div.hp-cs-more{display:flex!important}';D.head.appendChild(st)}
 [].forEach.call(s.querySelectorAll('.u-strip span'),function(sp){var t=sp.textContent.trim();if(/^—\s*(Process|Processus)$/i.test(t))sp.textContent=fr?'— Études de cas':'— Case studies';else if(/^0?4\s+(steps|étapes)$/i.test(t))sp.textContent=fr?'02 histoires':'02 stories'})}
 function run(){cs();setTimeout(cs,800);setTimeout(cs,2500);setTimeout(cs,5000)}D.readyState!='loading'?run():D.addEventListener('DOMContentLoaded',run)})();
-
-/* Dec 3 (Berley, staging first): hero photo starts under the first nav item (Luz) and ends under Login.
-   The site footer code measures "The Lab"; this re-measures from Luz. Staging only until Berley pushes it. */
-(function(){if(!/webflow\.io$/.test(location.hostname))return;function ol(e){var x=0;while(e){x+=e.offsetLeft;e=e.offsetParent}return x}
-function fix(){if(innerWidth<992)return;var nb=document.querySelector('.navbar');if(!nb)return;var L=[].filter.call(nb.querySelectorAll('a.nav-link'),function(a){return a.offsetWidth>0});if(!L.length)return;
-var first=L[0];[].forEach.call(document.querySelectorAll('section.nx-d'),function(s){s.style.setProperty('--lab',Math.round(first.getBoundingClientRect().left-ol(s))+'px')})}
-function run(){[0,700,1600,3600,6200].forEach(function(t){setTimeout(fix,t)})}document.readyState!='loading'?run():document.addEventListener('DOMContentLoaded',run);
-addEventListener('resize',function(){setTimeout(fix,200);setTimeout(fix,900)},{passive:true})})();
