@@ -74,3 +74,13 @@
   }
   if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', init);
 })();
+
+/* Dec 3 (Berley): the slide-out menu follows the main navbar. When the navbar says "Case studies" (staging after the
+   Dec 3 edit, live once published), the menu says it too, and Process leaves the menu when it leaves the navbar. */
+(function(){var D=document;function sync(){var links=[].slice.call(D.querySelectorAll('.nav-link'));if(!links.length)return;
+var txt=links.map(function(a){return (a.textContent||'').replace(/(.)\1/g,'$1')}).join('|');var cs=/Case studies|Études de cas/i.test(txt),pr=/Process/i.test(txt);
+[].forEach.call(D.querySelectorAll('.an-item'),function(a){var h=a.getAttribute('href')||'',l=a.querySelector('.an-lbl');
+if(cs&&/#aa-results$/.test(h)&&l){var fr=/^\/fr-ca/.test(location.pathname);l.textContent=fr?'Études de cas':'Case studies';a.setAttribute('data-en','Case studies');a.setAttribute('data-fr','Études de cas')}
+if(!pr&&/#process$/.test(h)){var li=a.closest('li')||a;li.parentNode&&li.parentNode.removeChild(li)}});
+[].forEach.call(D.querySelectorAll('.an-list'),function(ul){[].forEach.call(ul.querySelectorAll('.an-num'),function(n,i){n.textContent='0'+(i+1)})})}
+function run(){sync();setTimeout(sync,800);setTimeout(sync,2500)}D.readyState!='loading'?run():D.addEventListener('DOMContentLoaded',run)})();
