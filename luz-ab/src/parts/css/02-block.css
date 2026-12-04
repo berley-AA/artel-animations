@@ -9,17 +9,22 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 a{color:#1D1D1F}a:hover{color:#FF7B00}
 *{border-radius:0}
-.roll{display:inline-block;overflow:hidden;height:1em;line-height:1;vertical-align:middle}
-.roll-c{display:block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.roll-c span{display:block;height:1em;line-height:1}
-a:hover .roll-c,a:focus-visible .roll-c{transform:translateY(-1em)}
+/* Nav letter roll: the same code as the case study and Lab navbars (Dec 4, Berley). Letters roll one by one, 45 ms apart,
+   each link fills the bar's full height so the roll starts as the mouse comes near, and the letters snap back together on leave. */
+.aa-l{display:inline-block;overflow:hidden;height:1em;vertical-align:middle}
+.aa-l-cont{display:block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.aa-l-t{display:block;height:1em;line-height:1}
+.aa-l-t2{color:#FF7B00;-webkit-text-fill-color:#FF7B00}
+.aa-roll:hover .aa-l-cont,.aa-roll:focus-visible .aa-l-cont{transform:translateY(-1em)}
+.aa-roll:not(:hover) .aa-l-cont{transition-delay:0s!important}
+@media (min-width:992px){.aanav .navlinks{align-self:stretch;align-items:stretch}.aanav a.aa-roll{display:flex;align-items:center;height:68px}}
 @keyframes k1{0%,3%{opacity:0;transform:translateY(8px)}7%,91%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
 @keyframes k2{0%,19%{opacity:0;transform:translateY(8px)}23%,91%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
 @keyframes k3{0%,35%{opacity:0;transform:translateY(8px)}39%,91%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
 @keyframes k4{0%,51%{opacity:0;transform:translateY(8px)}55%,91%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
 .cv .k1,.cv .k2,.cv .k3,.cv .k4{opacity:0;animation-duration:13s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 .cv .k1{animation-name:k1}.cv .k2{animation-name:k2}.cv .k3{animation-name:k3}.cv .k4{animation-name:k4}
-@media (prefers-reduced-motion: reduce){.cv .k1,.cv .k2,.cv .k3,.cv .k4{animation:none;opacity:1}.roll-c{transition:none}}
+@media (prefers-reduced-motion: reduce){.cv .k1,.cv .k2,.cv .k3,.cv .k4{animation:none;opacity:1}.aa-l-cont{transition:none}}
 .dot{box-sizing:content-box!important;padding:18px 10px!important;background-clip:content-box!important}
 @media (pointer: coarse){footer .aaf-sm{min-height:44px;min-width:44px}}
 /* motion: only when the script has started (no script = everything visible) */
