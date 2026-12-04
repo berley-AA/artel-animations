@@ -1,6 +1,6 @@
 /* Luz pages, phones and tablets only (under 992px, the homepage's breakpoint): the homepage's mobile nav (Nov 5, Berley).
    Same bar as the homepage: Artel dots on the left, the ARTEL wordmark in the middle, two thin lines on the right that cross,
-   then pull back into four dots; the menu opens from the bar with 01 The Lab … 06 Login and the EN/FR switch.
+   then pull back into four dots; the menu opens from the bar with 01 Luz … 06 Login and the EN/FR switch, the same list as the homepage menu (Dec 4).
    Copied from the site's MOBILE NAV v3.1 (site footer), MOBILE NAV MASTHEAD and MOBILE MENU DOTS + LIST (site head).
    Differences on these pages: no hairline under the bar (Berley), and links go to the homepage sections.
    From 992px up nothing changes: the Luz pages keep their own nav. */
@@ -55,8 +55,8 @@
     var path = location.pathname, FR = /^\/fr-ca(\/|$)/.test(path), base = FR ? (path.replace(/^\/fr-ca/, '') || '/') : path, pre = FR ? '/fr-ca' : '';
     /* Nov 15: Luz first, then the Lab; About goes to #team (#about does not exist).
        The Lab item carries data-lab: the site-wide Webflow script ArtelNavRoll adds its own Lab item to .an-list unless one is marked */
-    var items = [['Luz', 'Luz', pre + '/luz'], ['The Lab', 'Le Lab', pre + '/labs'], ['Results', 'Résultats', pre + '/#aa-results'], ['About', 'À propos', pre + '/#team'],
-      ['Process', 'Processus', pre + '/#process'], ['FAQ', 'FAQ', pre + '/faq'], ['Login', 'Connexion', 'https://app.artelagency.com']];
+    var items = [['Luz', 'Luz', pre + '/luz'], ['The Lab', 'Le Lab', pre + '/labs'], ['Case studies', 'Études de cas', pre + '/#process'], ['About', 'À propos', pre + '/#team'],
+      ['FAQ', 'FAQ', pre + '/faq'], ['Login', 'Connexion', 'https://app.artelagency.com']];
     var h = document.createElement('header'); h.className = 'an-header';
     h.innerHTML = '<div class="an-capsule"><a class="an-logo" href="' + (pre || '/') + '" aria-label="' + (FR ? 'Artel, accueil' : 'Artel home') + '"><span class="an-mask" aria-hidden="true"></span></a>' +
       '<a class="an-wordmark" href="' + (pre || '/') + '" aria-label="Artel"><span class="an-mask" aria-hidden="true"></span></a>' +

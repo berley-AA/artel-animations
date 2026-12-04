@@ -3,6 +3,8 @@
   function init(){
     var body=document.body, toggle=document.querySelector('.an-toggle'), panel=document.getElementById('an-panel');
     if(!toggle||!panel) return;
+    /* Dec 4: the bar takes the page's own colour, like the Luz pages */
+    try{ var bg=getComputedStyle(body).backgroundColor; if(bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) document.documentElement.style.setProperty('--an-bg',bg); }catch(e){}
     var path=location.pathname, FR=/^\/fr-ca(\/|$)/.test(path);
     var isHome=/^\/(fr-ca\/?)?$/.test(path);
     var base=FR?(path.replace(/^\/fr-ca/,'')||'/'):path;

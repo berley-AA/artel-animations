@@ -8,16 +8,16 @@
   var base = FR ? '/fr-ca' : '';
   // (A) Section links point at the homepage sections, by LABEL, on every page:
   //     same-page anchors on the homepage, homepage + anchor elsewhere, French pages to /fr-ca.
-  //     Nov 15: Results -> #aa-results (the old #case-studies / #selected-work anchors are hidden),
+  //     Dec 4: Case studies -> #process (the case studies section). Nov 15: Results -> #aa-results (the old #case-studies / #selected-work anchors are hidden),
   //     About -> #team (#about does not exist).
   var MAP = [
     { labels:['vision'],                                 to:'vision' },
-    { labels:['how','comment','process','processus'],    to:'process' },
+    { labels:['case studies','études de cas','how','comment','process','processus'], to:'process' },
     { labels:['results','résultats','proof','preuve'],   to:'aa-results' },
     { labels:['about','à propos'],                       to:'team' }
   ];
   navbar.querySelectorAll('a').forEach(function(a){
-    var t = (a.textContent || '').trim().toLowerCase();
+    var t = (a.textContent || '').replace(/\s+/g,' ').trim().toLowerCase();
     if (!t) return;
     for (var i=0;i<MAP.length;i++){
       if (MAP[i].labels.some(function(l){ return t === l || t.indexOf(l) === 0; })){

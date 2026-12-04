@@ -23,7 +23,7 @@
 
   /* reactive ink — white over dark sections, black over light (class set by the script below) */
   html body .navbar.aa-ink-dark a, html body .navbar.aa-ink-dark .aa-l-t1, html body .navbar.aa-ink-dark .w-nav-link{ color:#fff !important; -webkit-text-fill-color:#fff !important; }
-  html body .navbar.aa-ink-light a, html body .navbar.aa-ink-light .aa-l-t1, html body .navbar.aa-ink-light .w-nav-link{ color:#000 !important; -webkit-text-fill-color:#000 !important; }
+  html body .navbar.aa-ink-light a, html body .navbar.aa-ink-light .aa-l-t1, html body .navbar.aa-ink-light .w-nav-link{ color:#1D1D1F !important; -webkit-text-fill-color:#1D1D1F !important; }
   html body .navbar .aa-l-t2{ color:#FF7B00 !important; -webkit-text-fill-color:#FF7B00 !important; }   /* keep the orange letter-flip */
   html body .navbar.aa-ink-dark .w-nav-brand img, html body .navbar.aa-ink-dark img{ filter:brightness(0) invert(1) !important; }
   html body .navbar.aa-ink-light .w-nav-brand img, html body .navbar.aa-ink-light img{ filter:brightness(0) !important; }
