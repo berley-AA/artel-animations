@@ -45,6 +45,10 @@
         Array.from(w).forEach(function (c) { var s = document.createElement('span'); s.textContent = c; s.style.display = 'inline-block'; ws.appendChild(s); letters.push(s); });
         f.appendChild(ws);
       });
+      /* Dec 5 (Berley): in a flex or grid box (the FAQ question sits in a flex row with its icon, space-between) every word span
+         became its own item and the row spread them across the line until the swap ended. Keep the words in one span there. */
+      var pd = getComputedStyle(t.parentNode).display;
+      if (/flex|grid/.test(pd)) { var one = document.createElement('span'); one.appendChild(f); f = one; }
       t.parentNode.replaceChild(f, t);
     });
     return letters;
