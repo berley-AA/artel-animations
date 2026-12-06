@@ -315,7 +315,7 @@
 <script src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27%2F689e5ba67671442434f3ca35%2F6ad7cdec07f7ed3f76626524%2Fartelnx2-1.0.0.js"></script>
 <script src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27%2F689e5ba67671442434f3ca35%2F6ad7cdec2bd4ec1842a6c68c%2Fartelnx3-1.0.0.js"></script>
 <script src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27%2F689e5ba67671442434f3ca35%2F6ad7cdecab229733bc59b462%2Fartelnx4-1.0.0.js"></script>
-<script src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27%2F689e5ba67671442434f3ca35%2F6ad7ce024ace175a1314ca34%2Fartelnx5-1.0.0.js"></script>
+<script src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27%2F689e5ba67671442434f3ca35%2F6b15c09de3909dca96075ed5%2Fartelnx5-1.0.1.js"></script>
 <script src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27%2F689e5ba67671442434f3ca35%2F6b15bc9154dca4f2c1040923%2Fartelnx6-1.0.1.js"></script>
 <script src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27%2F689e5ba67671442434f3ca35%2F6ad7ce12a699d40add528b77%2Fartelnx7-1.0.0.js"></script>
 <script src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27%2F689e5ba67671442434f3ca35%2F6ad7ce12647fe1c705f2ca75%2Fartelnx8-1.0.0.js"></script>
@@ -367,15 +367,15 @@ var wn=0;(function watch(){var l=document.getElementById('aa-loop');if(!l){if(++
 <style>html body #aa-loop{background:#E5E5E5!important}</style>
 <style>html body #clients .nx-bb .nx-logos{top:48.46%!important;transform:translateY(-50%)!important}</style>
 <script>
-/* RESULTS LINK (A): "See the results" goes to the Results list. */
+/* RESULTS LINK (A): "See the results" goes to the Results list; the hero qualify button goes to the Luz chat (Dec 6). */
 (function(){function at(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
-window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var id=a.classList.contains('aa-fp')?'free-pilot':(a.closest('#clients')&&/result/i.test(a.textContent)?'aa-results':null);if(!id)return;var t=document.getElementById(id);if(!t)return;e.preventDefault();e.stopImmediatePropagation();var y=at(t);if(window.__aaSnapTo&&innerWidth>=992)window.__aaSnapTo(y);else if(window.__lenis)window.__lenis.scrollTo(y,{duration:1.1,force:true});else window.scrollTo({top:y,behavior:'smooth'})},true);})();
+window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var id=a.classList.contains('aa-fp')?'cta-chatbot':(a.closest('#clients')&&/result/i.test(a.textContent)?'aa-results':null);if(!id)return;var t=document.getElementById(id);if(!t)return;e.preventDefault();e.stopImmediatePropagation();var y=at(t);if(window.__aaSnapTo&&innerWidth>=992)window.__aaSnapTo(y);else if(window.__lenis)window.__lenis.scrollTo(y,{duration:1.1,force:true});else window.scrollTo({top:y,behavior:'smooth'})},true);})();
 </script>
 <style>html body #ai-readiness#ai-readiness{display:none!important}</style>
 <script>
-/* FREE PILOT CTA (A): hero "Get my AIQ" becomes "Get my free pilot" and goes to the Free pilot section. AIQ section hidden for now. */
+/* FREE PILOT CTA (A): hero "Get my AIQ" becomes the qualify button (label set by home-pass.js). Dec 6 (Berley): it goes straight to the Luz chat, where the qualifying questions are, like the Free pilot section's own button. AIQ section hidden for now. */
 (function(){var FR=/^\/fr-ca(\/|$)/.test(location.pathname),T=FR?'Obtenez mon projet pilote gratuit':'Get my free pilot';
-function sw(){[].forEach.call(document.querySelectorAll('#hero a[href*="ai-readiness"], #hero a.aa-fp'),function(a){a.classList.add('aa-fp');a.setAttribute('href','#free-pilot');if(a.textContent!==T)a.textContent=T})}
+function sw(){[].forEach.call(document.querySelectorAll('#hero a[href*="ai-readiness"], #hero a.aa-fp'),function(a){a.classList.add('aa-fp');a.setAttribute('href','#cta-chatbot');if(a.textContent!==T)a.textContent=T})}
 sw();[300,800,1500,3000,6000].forEach(function(t){setTimeout(sw,t)});})();
 </script>
 <style>/* HERO A: photo in black and white (test) */html body section.nx-d .nx-img{filter:grayscale(1)!important}</style>
