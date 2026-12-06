@@ -35,15 +35,15 @@ def crop_tables():
     s = read('js', '32-qualify-form-artel-dashboard-sent.js')
     return s[s.index('    const lerp = (T, w)'):s.index('    const fit = () =>')]
 CROP = r'''
-/* Crop the app's idle screen to the orb and its button, like /luz (same measured tables), then scale it into the stage.
+/* Crop the app's idle screen to the orb and its button, like /luz (same measured tables), then scale it into the stage (up to 1.25x, so a taller stage shows a bigger orb, Dec 6).
    While a chat is open the homepage embed's own full-screen code owns the frame, so the crop steps aside;
    when it closes, the crop and the picked colour come back (the embed restores the frame's old style, without the colour). */
 (function(){var ask=document.getElementById("aa-hl-ask"),open=false;
 ''' + '%TABLES%' + r'''
 function clear(){["top","width","min-height","transform","transform-origin"].forEach(function(p){f.style.removeProperty(p);});}
 function fit(){if(open)return;ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var s=1,W=w,crop=0,end=0;
- for(var i=0;i<3;i++){W=w/s;crop=Math.round(lerp(LEDE,W)+14+44);end=Math.floor(btnBottom(W)+9);s=Math.min(1,H/(end-crop));}
- f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s<1?"scale("+s.toFixed(4)+")":"none","important");
+ for(var i=0;i<3;i++){W=w/s;crop=Math.round(lerp(LEDE,W)+14+44);end=Math.floor(btnBottom(W)+9);s=Math.min(1.25,H/(end-crop));}
+ f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s!==1?"scale("+s.toFixed(4)+")":"none","important");
  f.style.setProperty("width",(w/s).toFixed(1)+"px","important");f.style.setProperty("min-height",end+"px","important");f.style.setProperty("top",(-crop*s).toFixed(1)+"px","important");
  /* the stage is never taller than the cropped orb and button, so no white band under the button */
  ask.style.height=Math.min(H,Math.round((end-crop)*s))+"px";}
