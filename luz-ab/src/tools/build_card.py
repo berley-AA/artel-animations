@@ -36,7 +36,8 @@ def crop_tables():
     return s[s.index('    const lerp = (T, w)'):s.index('    const fit = () =>')]
 CROP = r'''
 /* Crop the app's idle screen to the orb and its button, like /luz (same measured tables), then scale it into the stage.
-   While a chat is open the homepage embed's own full-screen code owns the frame, so the crop steps aside. */
+   While a chat is open the homepage embed's own full-screen code owns the frame, so the crop steps aside;
+   when it closes, the crop and the picked colour come back (the embed restores the frame's old style, without the colour). */
 (function(){var ask=document.getElementById("aa-hl-ask"),open=false;
 ''' + '%TABLES%' + r'''
 function clear(){["top","width","min-height","transform","transform-origin"].forEach(function(p){f.style.removeProperty(p);});}
@@ -45,7 +46,7 @@ function fit(){if(open)return;var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w
  f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s<1?"scale("+s.toFixed(4)+")":"none","important");
  f.style.setProperty("width",(w/s).toFixed(1)+"px","important");f.style.setProperty("min-height",end+"px","important");f.style.setProperty("top",(-crop*s).toFixed(1)+"px","important");}
 window.addEventListener("message",function(e){if(!/artelagency\.com$/.test((e.origin||"").replace(/^https?:\/\//,"").split(":")[0]))return;var d=e.data||{};
- if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(fit,50);}});
+ if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(function(){var sw=document.querySelector(".luz-sw[aria-checked=true]"),v=sw&&sw.getAttribute("data-f");if(v)f.style.filter=v==="none"?"":v;fit();},50);}});
 window.addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(ask);fit();})();
 '''
 def js():
