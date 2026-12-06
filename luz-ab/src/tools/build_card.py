@@ -41,10 +41,12 @@ CROP = r'''
 (function(){var ask=document.getElementById("aa-hl-ask"),open=false;
 ''' + '%TABLES%' + r'''
 function clear(){["top","width","min-height","transform","transform-origin"].forEach(function(p){f.style.removeProperty(p);});}
-function fit(){if(open)return;var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var s=1,W=w,crop=0,end=0;
+function fit(){if(open)return;ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var s=1,W=w,crop=0,end=0;
  for(var i=0;i<3;i++){W=w/s;crop=Math.round(lerp(LEDE,W)+14+44);end=Math.floor(btnBottom(W)+9);s=Math.min(1,H/(end-crop));}
  f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s<1?"scale("+s.toFixed(4)+")":"none","important");
- f.style.setProperty("width",(w/s).toFixed(1)+"px","important");f.style.setProperty("min-height",end+"px","important");f.style.setProperty("top",(-crop*s).toFixed(1)+"px","important");}
+ f.style.setProperty("width",(w/s).toFixed(1)+"px","important");f.style.setProperty("min-height",end+"px","important");f.style.setProperty("top",(-crop*s).toFixed(1)+"px","important");
+ /* the stage is never taller than the cropped orb and button, so no white band under the button */
+ ask.style.height=Math.min(H,Math.round((end-crop)*s))+"px";}
 window.addEventListener("message",function(e){if(!/artelagency\.com$/.test((e.origin||"").replace(/^https?:\/\//,"").split(":")[0]))return;var d=e.data||{};
  if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(function(){var sw=document.querySelector(".luz-sw[aria-checked=true]"),v=sw&&sw.getAttribute("data-f");if(v)f.style.filter=v==="none"?"":v;fit();},50);}});
 window.addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(ask);fit();})();

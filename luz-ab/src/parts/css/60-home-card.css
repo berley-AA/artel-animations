@@ -14,4 +14,4 @@
 /* the frame is placed by the crop in the block script (top, width, scale); the embed sets its height from the chat, min-height keeps the crop */
 body:not(.luz-fs) #aa-hl-ask #aa-chat-iframe{position:absolute!important;left:0!important;right:auto!important;bottom:auto!important;max-width:none!important;border-radius:0!important}
 #aa-hl-ask #aa-chat-ov{border-radius:20px!important}
-@media (max-width:860px){#cta-chatbot.aa-hl-sec{height:auto!important;min-height:0!important;position:relative!important}#cta-chatbot>.aa-hl{padding-top:clamp(56px,9vh,88px)}#aa-hl-ask{height:440px}}
+@media (max-width:860px){#cta-chatbot>.aa-hl{padding-top:clamp(56px,9vh,88px)}#aa-hl-ask{height:440px}}
