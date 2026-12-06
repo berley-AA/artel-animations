@@ -127,6 +127,12 @@
   "en": "<section id=\"highlights\" aria-label=\"Watch Luz work\" style=\"padding: clamp(72px, 10vh, 120px) 0 clamp(56px, 8vh, 96px); box-sizing: border-box;\">",
   "fr": "<section id=\"highlights\" aria-label=\"Voyez Luz à l’œuvre\" style=\"padding: clamp(72px, 10vh, 120px) 0 clamp(56px, 8vh, 96px); box-sizing: border-box;\">"
  },
+ "why.12": {
+  "en": "Measured at Montreal Weights, where Luz has answered since 2024.",
+  "fr": "Mesuré chez Montreal Weights, où Luz répond depuis 2024.",
+  "en-bf": "",
+  "fr-bf": ""
+ },
  "highlights.1": {
   "en": "Watch Luz work.",
   "fr": "Voyez Luz à l’œuvre."
