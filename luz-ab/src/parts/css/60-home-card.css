@@ -11,7 +11,7 @@
 .aa-hl-link:focus-visible{outline:2px solid #1D1D1F;outline-offset:3px;border-radius:4px}
 #aa-hl-ask{position:relative;height:clamp(360px,calc(100svh - 370px),600px);min-height:0}
 #aa-hl-ask #aa-chat-wrap{position:relative!important;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;border-radius:20px;overflow:hidden}
-/* the embed sets the frame's height from the chat's own size; min-height lets the stage decide */
-#aa-hl-ask #aa-chat-iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;max-width:none!important;transform:none!important;border-radius:20px!important}
+/* the frame is placed by the crop in the block script (top, width, scale); the embed sets its height from the chat, min-height keeps the crop */
+body:not(.luz-fs) #aa-hl-ask #aa-chat-iframe{position:absolute!important;left:0!important;right:auto!important;bottom:auto!important;max-width:none!important;border-radius:0!important}
 #aa-hl-ask #aa-chat-ov{border-radius:20px!important}
 @media (max-width:860px){#cta-chatbot.aa-hl-sec{height:auto!important;min-height:0!important;position:relative!important}#cta-chatbot>.aa-hl{padding-top:clamp(56px,9vh,88px)}#aa-hl-ask{height:440px}}

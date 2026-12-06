@@ -30,9 +30,27 @@ def items(copy, lang):
     out = re.sub(r'\{\{@([\w-]+\.\d+)\}\}', lambda m: copy[m.group(1)][lang], out)
     assert '{{' not in out
     return out
+def crop_tables():
+    # the measured crop tables (where the app's paragraph ends, where its button ends, per width) come from /luz's own code
+    s = read('js', '32-qualify-form-artel-dashboard-sent.js')
+    return s[s.index('    const lerp = (T, w)'):s.index('    const fit = () =>')]
+CROP = r'''
+/* Crop the app's idle screen to the orb and its button, like /luz (same measured tables), then scale it into the stage.
+   While a chat is open the homepage embed's own full-screen code owns the frame, so the crop steps aside. */
+(function(){var ask=document.getElementById("aa-hl-ask"),open=false;
+''' + '%TABLES%' + r'''
+function clear(){["top","width","min-height","transform","transform-origin"].forEach(function(p){f.style.removeProperty(p);});}
+function fit(){if(open)return;var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var s=1,W=w,crop=0,end=0;
+ for(var i=0;i<3;i++){W=w/s;crop=Math.round(lerp(LEDE,W)+14+44);end=Math.floor(btnBottom(W)+9);s=Math.min(1,H/(end-crop));}
+ f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s<1?"scale("+s.toFixed(4)+")":"none","important");
+ f.style.setProperty("width",(w/s).toFixed(1)+"px","important");f.style.setProperty("min-height",end+"px","important");f.style.setProperty("top",(-crop*s).toFixed(1)+"px","important");}
+window.addEventListener("message",function(e){if(!/artelagency\.com$/.test((e.origin||"").replace(/^https?:\/\//,"").split(":")[0]))return;var d=e.data||{};
+ if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(fit,50);}});
+window.addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(ask);fit();})();
+'''
 def js():
     s = read('js', '43-luz-pick-js.js') + '\n' + read('js', '48-ctl-js.js')
-    return s.replace('getElementById("luzChat")', 'getElementById("aa-chat-iframe")')
+    return s.replace('getElementById("luzChat")', 'getElementById("aa-chat-iframe")') + CROP.replace('%TABLES%', crop_tables())
 def main():
     copy = json.load(open(os.path.join(HERE, 'copy.json'), encoding='utf-8'))
     H = {}
