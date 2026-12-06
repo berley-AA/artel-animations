@@ -29,7 +29,7 @@ function go(){var sec=document.getElementById("cta-chatbot"),wrap=document.getEl
 function clear(){["top","width","min-height","transform","transform-origin"].forEach(function(p){f.style.removeProperty(p);});}
 function fit(){if(open)return;ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var s=1,W=w,crop=0,end=0;
  for(var i=0;i<3;i++){W=w/s;crop=Math.round(lerp(LEDE,W)+14+44);end=Math.floor(btnBottom(W)+9);s=Math.min(1.25,H/(end-crop));}
- f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s<1?"scale("+s.toFixed(4)+")":"none","important");
+ f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s!==1?"scale("+s.toFixed(4)+")":"none","important");
  f.style.setProperty("width",(w/s).toFixed(1)+"px","important");f.style.setProperty("min-height",end+"px","important");f.style.setProperty("top",(-crop*s).toFixed(1)+"px","important");
  /* the stage is never taller than the cropped orb and button, so no white band under the button */
  ask.style.height=Math.min(H,Math.round((end-crop)*s))+"px";}
