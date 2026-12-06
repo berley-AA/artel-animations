@@ -5,8 +5,6 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-0.015em}
 p{text-wrap:pretty}
 .fp-headline,.air-h{font-weight:600!important;line-height:1.02!important}
 #artel-mission .amx-t{text-align:center!important;text-align-last:auto!important}   /* justified rivers -> centred ragged */
-#process p{font-size:16px!important;line-height:1.5!important;letter-spacing:-0.005em;max-width:38ch}
-#process h2{text-align:left!important;text-align-last:auto!important;text-wrap:pretty}     /* justified intro + balance = rivers */
 /* Compliance tile: "C" drop cap + OMPLIANCE small caps were 17/14px in a 778px black tile */
 .section-7 .text-heading-2-bold.c{font-size:44px!important;line-height:1!important}
 .section-7 .txt-wrapper-compliance .text-smal-body-copy.white{font-size:30px!important;line-height:1!important;letter-spacing:.04em;color:#F1F1EE!important}

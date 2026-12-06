@@ -1,0 +1,5 @@
+/* Dec 6 (Berley): the /luz case studies, on the homepage, in place of the old stories section (#process).
+   Same cards, same words, same films as /luz. The homepage's own type styles are reset here so the block looks like /luz. */
+#process.aa-cases{position:relative;font-family:'ABC Areal','Helvetica Neue',Helvetica,sans-serif;color:#1D1D1F;scroll-margin-top:72px}
+#process.aa-cases h2,#process.aa-cases h3,#process.aa-cases p,#process.aa-cases span{text-transform:none;font-family:inherit;text-align:left}
+#process.aa-cases .aa-case{color:#1D1D1F!important}
