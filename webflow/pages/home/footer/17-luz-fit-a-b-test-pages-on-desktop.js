@@ -4,7 +4,7 @@
   var H0=860;
   function fit(){
     var s=document.querySelector('#cta-chatbot.nx-moved'),f=document.getElementById('aa-chat-iframe');
-    if(!s||!f) return;
+    if(!s||!f||f.closest('.aa-hl')) return; /* Dec 6: inside the Luz stage the chat takes the stage's size */
     var e=f.parentElement;
     if(innerWidth<992){ if(f.__fit){f.__fit=0;['transform','transform-origin','width','max-width'].forEach(function(p){f.style.removeProperty(p)});e.style.removeProperty('height');} return; }
     var nav=document.querySelector('.navbar'),top=Math.round(nav?nav.getBoundingClientRect().height:68)+4;
