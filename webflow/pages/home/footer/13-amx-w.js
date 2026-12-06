@@ -1,8 +1,8 @@
 
 (function(){
   var FR=/^\/fr-ca(\/|$)/.test(location.pathname);
-  var P=FR?["La","technologie","devrait","porter","le","travail,","pas","le","travailleur.","Nous","bâtissons","pour","les","gens","derrière","chaque","entreprise,","pour","qu'ils","puissent","faire","plus,","et","être","plus."]
-          :"Technology should carry the work, not the worker. We build for the people behind every business, so they can do more, and be more.".split(' ');
+  var P=FR?["Vos","meilleurs","employés","ne","devraient","pas","passer","leur","journée","à","répondre","aux","mêmes","questions.","On","bâtit","une","IA","qui","prend","le","travail","répétitif,","pour","qu'ils","se","consacrent","à","ce","qu'eux","seuls","savent","faire."]
+          :"Your best people shouldn't spend their day answering the same questions. We build AI that takes the repeat work, so they can do the work only they can do.".split(' ');
   var G=FR?["On ne","remplace","pas,","on","amplifie."]:null;
   function fill(host,arr){
     if(!host)return;
