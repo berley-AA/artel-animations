@@ -10,7 +10,7 @@ import json, os, re
 HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 P = lambda *a: os.path.join(HERE, 'parts', *a)
-KEEP = ['colours', 'voice', 'store', 'limits']   # the homepage shows four; /luz shows them all
+KEEP = ['colours', 'store', 'math', 'limits']   # the homepage shows four short ones (Voice is the tallest card and would push the stage past one screen); /luz shows them all
 # /luz ids -> homepage ids (the homepage chat embed keeps its own ids so its full-screen code still finds it)
 IDS = [('section#book>div', '#cta-chatbot>.aa-hl'), ('#luzWrap', '#aa-hl-ask #aa-chat-wrap'), ('#luzChat', '#aa-chat-iframe'), ('#ask', '#aa-hl-ask')]
 WORDS = {'en': {'h': 'hero.4', 'p': 'hero.5', 'link': 'See Luz', 'href': '/luz'},
