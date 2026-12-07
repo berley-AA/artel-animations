@@ -46,7 +46,9 @@ var LH=880;function chatH(){return Math.round(Math.max(600,Math.min(820,innerHei
 function layChat(){var H=chatH(),w=ask.clientWidth;ask.style.height=H+"px";   /* the target height, not the height mid-transition */
  if(!H||!w)return;var s=Math.min(1,H/LH,w/MINW);sc(f,s);
  f.style.setProperty("top","0","important");f.style.setProperty("left","0","important");f.style.setProperty("width",(w/s).toFixed(1)+"px","important");
- f.style.setProperty("height",(H/s).toFixed(1)+"px","important");f.style.setProperty("min-height","0","important");}
+ f.style.setProperty("height",(H/s).toFixed(1)+"px","important");f.style.setProperty("min-height","0","important");want=f.style.cssText;}
+/* the embed's own fit code resizes the frame (and its wrap) from the app's size messages; while the chat is open in the stage, ours wins */
+var want="";if(window.MutationObserver)new MutationObserver(function(){if(chat&&f.style.cssText!==want){layChat();}var w=document.getElementById("aa-chat-wrap");if(chat&&w&&w.style.height)w.style.removeProperty("height");}).observe(f,{attributes:true,attributeFilter:["style"]});
 function openChat(){if(chat)return;chat=true;open=true;ask.style.height=ask.clientHeight+"px";void ask.offsetHeight;col.classList.add("aa-hl-chat");layChat();}
 function closeChat(){chat=false;open=false;col.classList.remove("aa-hl-chat");f.style.setProperty("opacity","0","important");
  try{f.blur();}catch(x){}setTimeout(function(){clear();colour(f);fit();f.style.setProperty("transition","opacity .3s ease","important");f.style.removeProperty("opacity");},560);}
