@@ -48,7 +48,7 @@ function closeChat(){chat=false;open=false;col.classList.remove("aa-hl-chat");f.
  try{f.blur();}catch(x){}setTimeout(function(){clear();colour(f);fit();f.style.setProperty("transition","opacity .3s ease","important");f.style.removeProperty("opacity");},560);}
 /* In its side-by-side layout the app tells the page nothing when a chat starts (it only says when it ends). A click on the orb or Talk to Luz
    moves the keyboard focus into the frame, so that is the signal. */
-window.addEventListener("blur",function(){setTimeout(function(){if(!chat&&wide&&desk()&&document.activeElement===f)openChat();},0);});
+window.addEventListener("blur",function(){setTimeout(function(){if(!chat&&wide&&desk()&&document.activeElement===f)openChat();},300);});   /* focus moves on press; wait for the release so the click lands where it was aimed */
 /* The embed's full-screen listener runs first (it was registered first). On desktop we hand the page straight back with the embed's own
    "close" path, in the same task, so nothing paints in between. */
 function undoFS(){if(document.body.classList.contains("luz-fs"))window.dispatchEvent(new MessageEvent("message",{data:{type:"luz:fullscreen",on:false},origin:"https://app.artelagency.com"}));}
