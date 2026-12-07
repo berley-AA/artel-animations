@@ -15,10 +15,10 @@ function go(){var sec=document.getElementById("cta-chatbot"),wrap=document.getEl
 /* Crop the app's idle screen to the orb and its button, like /luz (same measured tables), then scale it into the stage (up to 1.25x).
    Phones: a chat goes full screen through the homepage embed's own code; when it ends, the crop and the picked colour come back.
    Desktop (Dec 6, Berley): the chat opens in the stage, like /luz. The app picks its layout from its own frame width when the chat starts:
-   under 1,024 px it asks for full screen with its phone layout. So on computers the frame is always laid out 1,100 px wide and scaled to fit;
+   under 1,024 px it asks for full screen with its phone layout. So on computers the frame (once the orb has formed) is laid out 1,100 px wide and scaled to fit;
    the app then does its own move (orb slides left, chat box opens on the right) and its orb keeps reacting (listening, thinking, talking).
    The stage widens over the pick card, and a card on the right lists what Luz has learned so far (luz:fact messages from the app). */
-(function(){var ask=document.getElementById("aa-hl-ask"),open=false,chat=false,col=ask.closest(".aa-ask-col"),pick=col&&col.querySelector(".aa-pick-out"),facts=col&&col.querySelector(".aa-hl-facts"),W=1100,MINW=1024,CH=580;
+(function(){var ask=document.getElementById("aa-hl-ask"),open=false,chat=false,col=ask.closest(".aa-ask-col"),pick=col&&col.querySelector(".aa-pick-out"),facts=col&&col.querySelector(".aa-hl-facts"),W=1100,MINW=1024,CH=580,wide=false;
 var desk=function(){return innerWidth>=992&&!!col&&!!pick;},mine=function(e){return /artelagency\.com$/.test((e.origin||"").replace(/^https?:\/\//,"").split(":")[0]);};
     const lerp = (T, w) => { if (w <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (w <= T[i][0]) { const [a, va] = T[i - 1], [b, vb] = T[i]; return va + (vb - va) * (w - a) / (b - a); } return T[T.length - 1][1]; };
     const LEDE = [[340, 218], [420, 196], [520, 179], [600, 189], [720, 204], [900, 220]];      // bottom of the app's paragraph, measured
@@ -32,7 +32,7 @@ var desk=function(){return innerWidth>=992&&!!col&&!!pick;},mine=function(e){ret
 
 function clear(){["top","left","width","height","min-height","transform","transform-origin","opacity","transition"].forEach(function(p){f.style.removeProperty(p);});}
 function colour(el){var sw=document.querySelector(".luz-sw[aria-checked=true]"),v=sw&&sw.getAttribute("data-f");if(v)el.style.filter=v==="none"?"":v;}
-function geom(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=desk()?W:w/s;crop=Math.round(lerp(LEDE,LW)+14+44);end=Math.floor(btnBottom(LW)+9);s=Math.min(1.25,H/(end-crop));}return{s:s,crop:crop,end:end,lw:LW};}
+function geom(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=(wide&&desk())?W:w/s;crop=Math.round(lerp(LEDE,LW)+14+44);end=Math.floor(btnBottom(LW)+9);s=Math.min(1.25,H/(end-crop));}return{s:s,crop:crop,end:end,lw:LW};}
 function sc(el,s){el.style.setProperty("transform-origin","0 0","important");el.style.setProperty("transform",s!==1?"scale("+s.toFixed(4)+")":"none","important");}
 function fit(){if(open)return;ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var g=geom(w,H);sc(f,g.s);
  f.style.setProperty("width",g.lw.toFixed(1)+"px","important");f.style.setProperty("left",((w-g.lw*g.s)/2).toFixed(1)+"px","important");
@@ -61,6 +61,8 @@ window.addEventListener("message",function(e){if(!e.isTrusted||!mine(e)||desk())
  if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(function(){colour(f);fit();},50);}});
 function re(){if(chat)layChat();else fit();}
 window.addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(ask);
+/* The app forms its orb once 45% of it is on screen, so the wide frame (mostly cropped) waits until the orb has formed */
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();setTimeout(function(){wide=true;if(!open)fit();},2800);}});},{threshold:.6});io.observe(ask);}else wide=true;
 fit();})();
 
 }
