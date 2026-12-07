@@ -59,8 +59,8 @@ var want="";
 function fitD(){var g=G(),w=ask.clientWidth;if(!w)return;sc(f,g.s);px("width",g.lw);px("height",LH);px("min-height",0);
  px("left",(w-g.lw*g.s)/2);px("top",-g.crop*g.s);ask.style.height=Math.round((g.end-g.crop)*g.s)+"px";holes(g,w);want=f.style.cssText;}
 /* open: Luz and the chat sit in the middle of the stage; when the first fact comes in they slide left and the facts card takes the right */
-function layChat(){var g=G(),on=facts&&facts.classList.contains("aa-on");sc(f,g.s);px("width",g.lw);px("height",LH);px("min-height",0);px("left",((on?g.wc:g.cw)-g.lw*g.s)/2);px("top",(g.H-LH*g.s)/2);
- ask.style.height=g.H+"px";want=f.style.cssText;}
+function layChat(){var g=G(),on=facts&&facts.classList.contains("aa-on");sc(f,g.s);px("width",g.lw);px("height",LH);px("min-height",0);px("left",((on?g.wc:g.cw)-g.lw*g.s)/2);/* the app centres its 580 px chat box in the frame; the stage shows that band (plus the hint line under it), not the empty frame around it */
+ var bt=(LH-580)/2-28,bb=(LH+580)/2+44;px("top",-bt*g.s);ask.style.height=Math.round((bb-bt)*g.s)+"px";want=f.style.cssText;}
 function fit(){if(open)return;if(desk())fitD();else fitP();}
 /* the embed's own fit code resizes the frame (and its wrap) from the app's size messages; on computers ours wins */
 if(window.MutationObserver)new MutationObserver(function(){if(!desk()||!want||f.style.cssText===want)return;if(chat)layChat();else if(!open)fitD();
