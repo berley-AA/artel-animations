@@ -30,30 +30,109 @@ def items(copy, lang):
     out = re.sub(r'\{\{@([\w-]+\.\d+)\}\}', lambda m: copy[m.group(1)][lang], out)
     assert '{{' not in out
     return out
-def crop_tables():
-    # the measured crop tables (where the app's paragraph ends, where its button ends, per width) come from /luz's own code
-    s = read('js', '32-qualify-form-artel-dashboard-sent.js')
-    return s[s.index('    const lerp = (T, w)'):s.index('    const fit = () =>')]
 CROP = r'''
-/* Crop the app's idle screen to the orb and its button, like /luz (same measured tables), then scale it into the stage (up to 1.25x, so a taller stage shows a bigger orb, Dec 6).
-   While a chat is open the homepage embed's own full-screen code owns the frame, so the crop steps aside;
-   when it closes, the crop and the picked colour come back (the embed restores the frame's old style, without the colour). */
-(function(){var ask=document.getElementById("aa-hl-ask"),open=false;
-''' + '%TABLES%' + r'''
-function clear(){["top","width","min-height","transform","transform-origin"].forEach(function(p){f.style.removeProperty(p);});}
-function fit(){if(open)return;ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var s=1,W=w,crop=0,end=0;
- for(var i=0;i<3;i++){W=w/s;crop=Math.round(lerp(LEDE,W)+14+44);end=Math.floor(btnBottom(W)+9);s=Math.min(1.25,H/(end-crop));}
- f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s!==1?"scale("+s.toFixed(4)+")":"none","important");
- f.style.setProperty("width",(w/s).toFixed(1)+"px","important");f.style.setProperty("min-height",end+"px","important");f.style.setProperty("top",(-crop*s).toFixed(1)+"px","important");
- /* the stage is never taller than the cropped orb and button, so no white band under the button */
- ask.style.height=Math.min(H,Math.round((end-crop)*s))+"px";}
-window.addEventListener("message",function(e){if(!/artelagency\.com$/.test((e.origin||"").replace(/^https?:\/\//,"").split(":")[0]))return;var d=e.data||{};
- if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(function(){var sw=document.querySelector(".luz-sw[aria-checked=true]"),v=sw&&sw.getAttribute("data-f");if(v)f.style.filter=v==="none"?"":v;fit();},50);}});
-window.addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(ask);fit();})();
+/* Phones (< 992 px): crop the app's idle screen to the orb and its button, like /luz (same measured tables), scaled into the stage (up to 1.25x).
+   A chat goes full screen through the homepage embed's own code; when it ends, the crop and the picked colour come back.
+   Computers (Dec 6 to 7, Berley): the chat opens in the stage, like /luz. The app picks its layout from its own frame width when the chat starts
+   (under 1,024 px: full screen, phone layout; 1,024+: its own move, orb slides left, chat box on the right, orb keeps its listening / thinking /
+   talking states). So the frame is laid out at the chat's final size from the start (at least 1,024 px wide, 880 px tall) and scaled to the
+   stage; idle only moves it up to show the orb and button. Opening and closing never resize or rescale the frame, so the orb never jumps:
+   the only size change is the app's own (its orb goes from 40% to 32% of the frame height as it slides left). */
+(function(){var ask=document.getElementById("aa-hl-ask"),open=false,chat=false,over=false,col=ask.closest(".aa-ask-col"),pick=col&&col.querySelector(".aa-pick-out"),facts=col&&col.querySelector(".aa-hl-facts"),MINW=1040;   /* the app goes phone-style at 1,024 px and under */
+var desk=function(){return innerWidth>=992&&!!col&&!!pick;},mine=function(e){return /artelagency\.com$/.test((e.origin||"").replace(/^https?:\/\//,"").split(":")[0]);};
+/* Measured in the app itself (Dec 7), per language: where the orb box starts (and, on phones, where Talk to Luz ends) at each frame width.
+   Phones: frame 640 px tall. Computers: any height (the orb is 39.7% of it, Talk to Luz ends 104 px under the orb box).
+   Values are never blended across a layout jump (more than 8 px between two samples): the nearer sample is used. */
+var LANG=(/[?&]lang=fr/.test(f.getAttribute("src")||"")||/^\/fr-ca(\/|$)/.test(location.pathname))?"fr":"en";
+var TP={"en":[[340,298,634],[360,298,634],[380,276,612],[400,276,612],[420,276,615],[440,276,626],[460,276,636],[480,276,647],[500,277,659],[520,258,651],[540,261,664],[560,263,677],[580,266,690],[600,268,703],[620,271,716],[640,273,729],[660,276,736],[680,278,738],[700,281,741],[720,283,743],[740,286,746],[760,288,748],[780,291,751],[800,293,753],[820,296,756],[840,298,758],[860,301,761],[880,303,763],[900,306,766]],"fr":[[340,328,664],[360,298,634],[380,298,634],[400,298,634],[420,276,615],[440,276,626],[460,276,636],[480,276,647],[500,277,659],[520,280,672],[540,282,685],[560,285,699],[580,266,690],[600,268,703],[620,271,716],[640,273,729],[660,276,736],[680,278,738],[700,281,741],[720,283,743],[740,286,746],[760,288,748],[780,291,751],[800,293,753],[820,296,756],[840,298,758],[860,301,761],[880,303,763],[900,306,766]]},TD={"en":[[905,278],[1000,284],[1100,290],[1200,296],[1300,305],[1320,307],[1400,309],[1460,312],[1500,312],[2400,312]],"fr":[[905,334],[1000,346],[1100,359],[1200,371],[1300,387],[1320,388],[1340,413],[1400,416],[1460,419],[1480,420],[1500,339],[2400,339]]};
+function look(T,w,k){if(w<=T[0][0])return T[0][k];for(var i=1;i<T.length;i++)if(w<=T[i][0]){var a=T[i-1],b=T[i];if(Math.abs(b[k]-a[k])>8)return (w-a[0]<b[0]-w)?a[k]:b[k];return a[k]+(b[k]-a[k])*(w-a[0])/(b[0]-a[0]);}return T[T.length-1][k];}
+
+function clear(){["top","left","width","height","min-height","transform","transform-origin","opacity","transition"].forEach(function(p){f.style.removeProperty(p);});}
+function colour(el){var sw=document.querySelector(".luz-sw[aria-checked=true]"),v=sw&&sw.getAttribute("data-f");if(v)el.style.filter=v==="none"?"":v;}
+function sc(el,s){el.style.setProperty("transform-origin","0 0","important");el.style.setProperty("transform",s!==1?"scale("+s.toFixed(4)+")":"none","important");}
+function px(p,v){f.style.setProperty(p,(typeof v==="number"?v.toFixed(1)+"px":v),"important");}
+/* phones */
+var PH=640;function geomP(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=w/s;var tp=look(TP[LANG],LW,1),cb=look(TP[LANG],LW,2);crop=Math.round(tp-40);end=Math.round(cb+40);s=Math.min(1.25,H/(end-crop),w/340);}return{s:s,crop:crop,end:end,lw:LW};}   /* never narrower than 340 px, the first measured width */
+function fitP(){ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var g=geomP(w,H);sc(f,g.s);
+ px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",0);px("height",Math.max(PH,g.end));px("top",-g.crop*g.s);   /* tall enough for the button and its air (the orb doesn't depend on the height on phones) */
+ ask.style.height=Math.min(H,Math.round((g.end-g.crop)*g.s))+"px";want=f.style.cssText;}
+/* computers: one geometry for idle and chat */
+function chatH(){return Math.round(Math.max(600,Math.min(820,innerHeight*.78)));}
+function G(narrow){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||0,fw=Math.round(Math.max(220,Math.min(280,innerWidth*.19)));col.style.setProperty("--aa-fw",fw+"px");
+ /* scale: never below what keeps the app's text readable (it needs a frame at least 1,024 px wide); the frame's height follows the stage
+    (the app sizes its chat box at 66% of it, up to 580, and its orb at 40% idle / 32% open) */
+ var cw=col.clientWidth-2*pad,wc=cw-fw-2*pad,H=chatH();
+ /* the app's chat layout fills its frame (orb to chat box, ~88% of the width), so the facts card only fits beside a frame that leaves its
+    column free: frame as wide as the stage minus the card, as long as that keeps the text readable (scale 0.8+); otherwise no card */
+ var room=wc/MINW>=.8,base=room?wc:cw,s=Math.min(.93,base/MINW),lw=Math.max(MINW,base/s),top=look(TD[LANG],lw,1),lw0=narrow?Math.max(905,narrow/s):lw,top0=look(TD[LANG],lw0,1);
+ /* the frame must be tall enough to hold the button with its air under it (French text is longer, so the orb starts lower):
+    top + 39.7% of the frame + 104 + 56 <= the frame height (20 px spare) */
+ var LH=Math.round(Math.max(640,Math.min(880,H/s),(Math.max(top,top0)+180)/.603)),cb=Math.min(580,.66*LH);   /* same height before and after the orb forms */
+ lw=lw0;top=top0;
+ var ow=.397*LH,B=top+ow+104,crop=Math.round(top-56),end=Math.round(B+56);   /* 56 px of air above the orb and under the button */
+ return{s:s,lw:lw,wc:wc,cw:cw,H:H,LH:LH,cb:cb,room:room,fw:fw,pad:pad,crop:crop,end:end,ow:ow,top:top,B:B};}
+/* Only the orb and the button start a chat in the app; a click anywhere else in the stage lands on this see-through layer (the page keeps
+   scrolling over it), so the stage never opens without the app opening too. */
+var gate=document.createElement("div");gate.className="aa-hl-gate";gate.setAttribute("aria-hidden","true");ask.appendChild(gate);
+function holes(g,w){var L=(w-g.lw*g.s)/2,T=-g.crop*g.s,s=g.s,h=Math.round((g.end-g.crop)*s),cx=g.lw/2,r=function(x,y,ww,hh){x=L+x*s;y=T+y*s;ww*=s;hh*=s;
+  return [x+"px "+y+"px",(x+ww)+"px "+y+"px",(x+ww)+"px "+(y+hh)+"px",x+"px "+(y+hh)+"px",x+"px "+y+"px"].join(",");};
+ gate.style.clipPath="polygon(evenodd,0 0,"+w+"px 0,"+w+"px "+h+"px,0 "+h+"px,0 0,"+r(cx-g.ow/2,g.top,g.ow,g.ow)+",0 0,"+r(cx-86,g.B-56,172,64)+",0 0)";}
+var want="";
+/* The app forms its orb when 45% of it is visible, and the stage's clip counts. Until then the frame is only as wide as the idle stage
+   (never under 905 px, where the app's layout changes); once formed, it widens to the chat's width. Same scale and height, so nothing moves. */
+var formed=false,seen=0;
+function fitD(){var w=ask.clientWidth;if(!w)return;var g=G(formed?0:w);sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
+ px("left",(w-g.lw*g.s)/2);px("top",-g.crop*g.s);ask.style.height=Math.round((g.end-g.crop)*g.s)+"px";holes(g,w);want=f.style.cssText;}
+/* open: Luz and the chat sit in the middle of the stage; when the first fact comes in they slide left and the facts card takes the right
+   (when the stage is too narrow for both, the card stays hidden rather than cover the chat) */
+function layChat(){var g=G(),on=facts&&facts.classList.contains("aa-on")&&g.room;col.classList.toggle("aa-hl-room",g.room);sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
+ px("left",on?0:(g.cw-g.lw*g.s)/2);
+ /* the app centres its chat box in the frame; the stage shows that band (plus the hint line under it), not the empty frame around it */
+ var bt=(g.LH-g.cb)/2-28,bb=(g.LH+g.cb)/2+44;px("top",-bt*g.s);ask.style.height=Math.round((bb-bt)*g.s)+"px";want=f.style.cssText;}
+function fit(){if(open)return;if(desk())fitD();else fitP();}
+/* the embed's own fit code resizes the frame (and its wrap) from the app's size messages; on computers ours wins */
+if(window.MutationObserver)new MutationObserver(function(){if(!want||f.style.cssText===want)return;if(!desk()){if(!open)fitP();return;}if(chat)layChat();else if(!open)fitD();
+ var w=document.getElementById("aa-chat-wrap");if(w&&w.style.height)w.style.removeProperty("height");}).observe(f,{attributes:true,attributeFilter:["style"]});
+function slide(on){f.style.setProperty("transition",on?"top .56s cubic-bezier(.22,1,.36,1),left .56s cubic-bezier(.22,1,.36,1),opacity .3s ease":"opacity .3s ease","important");}
+function openChat(){if(chat)return;chat=true;open=true;slide(true);col.classList.add("aa-hl-chat");layChat();}
+/* End: the app flies its orb back to the middle and its header comes back; like /luz, the frame hides through that move, then shows cropped */
+/* End starts a fresh conversation in the app, so what Luz had noted goes too */
+function resetFacts(){if(!facts)return;facts.classList.remove("aa-on");[].forEach.call(facts.querySelectorAll("dl>div"),function(r){r.classList.remove("aa-has","aa-new");r.querySelector("dd").textContent="";});}
+function closeChat(){if(!chat)return;chat=false;col.classList.remove("aa-hl-chat");setTimeout(resetFacts,400);slide(false);f.style.setProperty("opacity","0","important");try{f.blur();}catch(x){}
+ setTimeout(function(){open=false;fit();colour(f);requestAnimationFrame(function(){f.style.removeProperty("opacity");});},950);}
+/* In its side-by-side layout the app tells the page nothing when a chat starts (it only says when it ends). A click on the orb or Talk to Luz
+   moves the keyboard focus into the frame, so that is the signal; a Tab into the frame doesn't count (it doesn't start a chat).
+   Focus moves on press, so wait for the release: the click lands where it was aimed. */
+var kbd=0;document.addEventListener("keydown",function(e){if(e.key==="Tab")kbd=Date.now();},true);
+function arm(){if(Date.now()-kbd<800)return;setTimeout(function(){if(!chat&&!open&&desk()&&document.activeElement===f)openChat();},300);}
+window.addEventListener("blur",arm);
+/* also when this page is itself inside a frame (its window never had the focus, so no blur): watch for the focus landing on the app */
+var wasIn=false;setInterval(function(){var inF=document.activeElement===f;if(inF&&!wasIn)arm();wasIn=inF;},200);
+/* The embed's full-screen listener runs first (it was registered first). On desktop we hand the page straight back with the embed's own
+   "close" path, in the same task, so nothing paints in between. */
+function undoFS(){if(document.body.classList.contains("luz-fs"))window.dispatchEvent(new MessageEvent("message",{data:{type:"luz:fullscreen",on:false},origin:"https://app.artelagency.com"}));}
+/* What Luz has learned: the app posts {type:"luz:fact",field,value} (or {type:"luz:lead",fields:{...}}). Each value appears as it's given. */
+function fact(k,v){if(!facts||v==null||v==="")return;k=String(k).toLowerCase().replace(/[^a-z]/g,"");var al={contactname:"name",fullname:"name",firstname:"name",companyname:"company",business:"company",entreprise:"company",courriel:"email",telephone:"phone",tel:"phone",site:"website",url:"website",need:"need",notes:"need",goal:"need",besoin:"need"};k=al[k]||k;
+ var row=facts.querySelector('[data-f="'+k+'"]');if(!row)return;var el=row.querySelector("dd");if(el.textContent===String(v))return;el.textContent=String(v).slice(0,80);row.classList.remove("aa-new");void row.offsetWidth;row.classList.add("aa-new","aa-has");if(!facts.classList.contains("aa-on")){facts.classList.add("aa-on");if(chat)layChat();}}
+window.addEventListener("message",function(e){if(!e.isTrusted||!mine(e))return;var d=e.data||{};
+ if(d.type==="luz:fact"){fact(d.field||d.key,d.value);return;}if(d.type==="luz:lead"&&d.fields){for(var k in d.fields)fact(k,d.fields[k]);return;}
+ if(!desk())return;
+ if(d.type==="luz:chat"){if(d.on)openChat();else closeChat();return;}
+ if(d.type==="luz:fullscreen"){if(d.on){undoFS();openChat();[80,360,700].forEach(function(t){setTimeout(function(){if(chat){undoFS();layChat();}},t);});}else closeChat();return;}
+},true);
+window.addEventListener("message",function(e){if(!e.isTrusted||!mine(e)||desk())return;var d=e.data||{};
+ if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(function(){colour(f);fit();},50);}});
+var mode=desk();function re(){if(desk()!==mode){mode=desk();if(!mode&&chat){chat=false;open=false;col.classList.remove("aa-hl-chat");}clear();want="";}if(chat)layChat();else fit();}
+window.addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(function(){if(!chat)re();}).observe(ask);
+function form(){if(formed)return;formed=true;if(!open)fitD();}
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=Date.now();io.disconnect();setTimeout(form,2600);}});},{threshold:.5});io.observe(ask);}else formed=true;
+/* a visitor reaching for the orb early: widen now, so a click gets the side-by-side chat (the dots have mostly formed by 1.2 s) */
+col.addEventListener("pointerenter",function(){if(seen&&Date.now()-seen>1200)form();});
+fit();})();
 '''
 def js():
     s = read('js', '43-luz-pick-js.js') + '\n' + read('js', '48-ctl-js.js')
-    return s.replace('getElementById("luzChat")', 'getElementById("aa-chat-iframe")') + CROP.replace('%TABLES%', crop_tables())
+    return s.replace('getElementById("luzChat")', 'getElementById("aa-chat-iframe")') + CROP
 CASES_URL = 'https://berley-aa.github.io/artel-animations/live/luz/assets/'
 def cases_css():
     # the case-study rules from /luz's own stylesheet (the FAQ and logo-ring rules stay on /luz)
@@ -77,13 +156,20 @@ CASES_JS = r'''
  [].forEach.call(sec.querySelectorAll("video"),function(v){io.observe(v)});}
 if(document.readyState!=="loading")swap();else document.addEventListener("DOMContentLoaded",swap);})();
 '''
+FACTS = {'en': ('What Luz has so far', [('name', 'Name'), ('company', 'Company'), ('email', 'Email'), ('phone', 'Phone'), ('website', 'Website'), ('need', 'Looking for')]),
+         'fr': ('Ce que Luz a noté', [('name', 'Nom'), ('company', 'Entreprise'), ('email', 'Courriel'), ('phone', 'Téléphone'), ('website', 'Site web'), ('need', 'Besoin')])}
+def facts(l):
+    # Dec 6 (Berley): a card on the right of the open chat. Dec 7: nothing shows until Luz learns something; each row appears as the visitor gives it
+    h, rows = FACTS[l]
+    return ('<aside class="aa-hl-facts" aria-live="polite"><p>' + h + '</p><dl>' +
+            ''.join('<div data-f="' + k + '"><dt>' + v + '</dt><dd></dd></div>' for k, v in rows) + '</dl></aside>')
 def main():
     copy = json.load(open(os.path.join(HERE, 'copy.json'), encoding='utf-8'))
     H = {}
     for l, w in WORDS.items():
         H[l] = ('<div><h2>' + copy[w['h']][l] + '</h2><p class="aa-hl-sub">' + copy[w['p']][l] + '</p>'
                 '<a class="aa-hl-link" href="' + w['href'] + '">' + w['link'] + '</a></div>'
-                '<div><div class="aa-ask-col"><div id="aa-hl-ask"></div><div class="aa-pick-out"><div class="aa-luzctl">' + items(copy, l) + '</div></div></div></div>')
+                '<div><div class="aa-ask-col"><div id="aa-hl-ask"></div><div class="aa-pick-out"><div class="aa-luzctl">' + items(copy, l) + '</div></div>' + facts(l) + '</div></div>')
     out = ('/* Built by luz-ab/src/tools/build_card.py from the /luz parts. Do not edit here. */\n(function(){\n'
            'if(window.__aaHl)return;window.__aaHl=1;\n'
            'var CSS=' + json.dumps(css(), ensure_ascii=False) + ',H=' + json.dumps(H, ensure_ascii=False) + ';\n'
