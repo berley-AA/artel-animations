@@ -77,7 +77,9 @@ if(window.MutationObserver)new MutationObserver(function(){if(!want||f.style.css
 function slide(on){f.style.setProperty("transition",on?"top .56s cubic-bezier(.22,1,.36,1),left .56s cubic-bezier(.22,1,.36,1),opacity .3s ease":"opacity .3s ease","important");}
 function openChat(){if(chat)return;chat=true;open=true;slide(true);col.classList.add("aa-hl-chat");layChat();}
 /* End: the app flies its orb back to the middle and its header comes back; like /luz, the frame hides through that move, then shows cropped */
-function closeChat(){if(!chat)return;chat=false;col.classList.remove("aa-hl-chat");slide(false);f.style.setProperty("opacity","0","important");try{f.blur();}catch(x){}
+/* End starts a fresh conversation in the app, so what Luz had noted goes too */
+function resetFacts(){if(!facts)return;facts.classList.remove("aa-on");[].forEach.call(facts.querySelectorAll("dl>div"),function(r){r.classList.remove("aa-has","aa-new");r.querySelector("dd").textContent="";});}
+function closeChat(){if(!chat)return;chat=false;col.classList.remove("aa-hl-chat");setTimeout(resetFacts,400);slide(false);f.style.setProperty("opacity","0","important");try{f.blur();}catch(x){}
  setTimeout(function(){open=false;fit();colour(f);requestAnimationFrame(function(){f.style.removeProperty("opacity");});},950);}
 /* In its side-by-side layout the app tells the page nothing when a chat starts (it only says when it ends). A click on the orb or Talk to Luz
    moves the keyboard focus into the frame, so that is the signal; a Tab into the frame doesn't count (it doesn't start a chat).
