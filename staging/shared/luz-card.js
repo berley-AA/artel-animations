@@ -39,7 +39,7 @@ function px(p,v){f.style.setProperty(p,(typeof v==="number"?v.toFixed(1)+"px":v)
 function geomP(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=w/s;crop=Math.round(lerp(LEDE,LW)+14+44);end=Math.floor(btnBottom(LW)+9);s=Math.min(1.25,H/(end-crop));}return{s:s,crop:crop,end:end,lw:LW};}
 function fitP(){ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var g=geomP(w,H);sc(f,g.s);
  px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",g.end);px("height",g.end);px("top",-g.crop*g.s);   /* as tall as the button's bottom, as on /luz (the tables were measured that way; a taller frame grows the orb and pushes the button out) */
- ask.style.height=Math.min(H,Math.round((g.end-g.crop)*g.s))+"px";}
+ ask.style.height=Math.min(H,Math.round((g.end-g.crop)*g.s))+"px";want=f.style.cssText;}
 /* computers: one geometry for idle and chat */
 function chatH(){return Math.round(Math.max(600,Math.min(820,innerHeight*.78)));}
 function G(){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||0,fw=Math.round(Math.max(220,Math.min(280,innerWidth*.19)));col.style.setProperty("--aa-fw",fw+"px");
@@ -73,7 +73,7 @@ function layChat(){var g=G(),on=facts&&facts.classList.contains("aa-on")&&g.room
  var bt=(g.LH-g.cb)/2-28,bb=(g.LH+g.cb)/2+44;px("top",-bt*g.s);ask.style.height=Math.round((bb-bt)*g.s)+"px";want=f.style.cssText;}
 function fit(){if(open)return;if(desk())fitD();else fitP();}
 /* the embed's own fit code resizes the frame (and its wrap) from the app's size messages; on computers ours wins */
-if(window.MutationObserver)new MutationObserver(function(){if(!desk()||!want||f.style.cssText===want)return;if(chat)layChat();else if(!open)fitD();
+if(window.MutationObserver)new MutationObserver(function(){if(!want||f.style.cssText===want)return;if(!desk()){if(!open)fitP();return;}if(chat)layChat();else if(!open)fitD();
  var w=document.getElementById("aa-chat-wrap");if(w&&w.style.height)w.style.removeProperty("height");}).observe(f,{attributes:true,attributeFilter:["style"]});
 function slide(on){f.style.setProperty("transition",on?"top .56s cubic-bezier(.22,1,.36,1),left .56s cubic-bezier(.22,1,.36,1),opacity .3s ease":"opacity .3s ease","important");}
 function openChat(){if(chat)return;chat=true;open=true;slide(true);col.classList.add("aa-hl-chat");layChat();}
