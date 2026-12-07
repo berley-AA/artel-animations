@@ -66,7 +66,7 @@ function closeChat(){if(!chat)return;chat=false;col.classList.remove("aa-hl-chat
    moves the keyboard focus into the frame, so that is the signal; only a pointer click counts (a Tab into the frame doesn't start a chat).
    Focus moves on press, so wait for the release: the click lands where it was aimed. */
 f.addEventListener("mouseenter",function(){over=true;});f.addEventListener("mouseleave",function(){over=false;});
-window.addEventListener("blur",function(){var was=over;setTimeout(function(){if(!chat&&!open&&desk()&&was&&document.activeElement===f)openChat();},300);});
+window.addEventListener("blur",function(){var was=over;try{was=was||f.matches(":hover");}catch(x){}setTimeout(function(){if(!chat&&!open&&desk()&&was&&document.activeElement===f)openChat();},300);});
 /* The embed's full-screen listener runs first (it was registered first). On desktop we hand the page straight back with the embed's own
    "close" path, in the same task, so nothing paints in between. */
 function undoFS(){if(document.body.classList.contains("luz-fs"))window.dispatchEvent(new MessageEvent("message",{data:{type:"luz:fullscreen",on:false},origin:"https://app.artelagency.com"}));}
