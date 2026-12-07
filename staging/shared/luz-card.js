@@ -42,13 +42,14 @@ function chatH(){return Math.round(Math.max(600,Math.min(820,innerHeight*.78)));
 function G(narrow){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||0,fw=Math.round(Math.max(220,Math.min(280,innerWidth*.19)));col.style.setProperty("--aa-fw",fw+"px");
  /* scale: never below what keeps the app's text readable (it needs a frame at least 1,024 px wide); the frame's height follows the stage
     (the app sizes its chat box at 66% of it, up to 580, and its orb at 40% idle / 32% open) */
- var cw=col.clientWidth-2*pad,wc=cw-fw-pad,H=chatH(),s=Math.min(.93,cw/MINW),lw=Math.max(MINW,cw/s),top=look(TD[LANG],lw,1),lw0=narrow?Math.max(905,narrow/s):lw,top0=look(TD[LANG],lw0,1);
+ var cw=col.clientWidth-2*pad,wc=cw-fw-2*pad,H=chatH();
+ /* the app's chat layout fills its frame (orb to chat box, ~88% of the width), so the facts card only fits beside a frame that leaves its
+    column free: frame as wide as the stage minus the card, as long as that keeps the text readable (scale 0.8+); otherwise no card */
+ var room=wc/MINW>=.8,base=room?wc:cw,s=Math.min(.93,base/MINW),lw=Math.max(MINW,base/s),top=look(TD[LANG],lw,1),lw0=narrow?Math.max(905,narrow/s):lw,top0=look(TD[LANG],lw0,1);
  /* the frame must be tall enough to hold the button with its air under it (French text is longer, so the orb starts lower):
     top + 39.7% of the frame + 104 + 56 <= the frame height (20 px spare) */
  var LH=Math.round(Math.max(640,Math.min(880,H/s),(Math.max(top,top0)+180)/.603)),cb=Math.min(580,.66*LH);   /* same height before and after the orb forms */
  lw=lw0;top=top0;
- /* room for the facts card to the right of Luz and the chat (the app's content is about 900 px wide) */
- var room=900*s+fw+pad*2<=cw;
  var ow=.397*LH,B=top+ow+104,crop=Math.round(top-56),end=Math.round(B+56);   /* 56 px of air above the orb and under the button */
  return{s:s,lw:lw,wc:wc,cw:cw,H:H,LH:LH,cb:cb,room:room,fw:fw,pad:pad,crop:crop,end:end,ow:ow,top:top,B:B};}
 /* Only the orb and the button start a chat in the app; a click anywhere else in the stage lands on this see-through layer (the page keeps
@@ -66,7 +67,7 @@ function fitD(){var w=ask.clientWidth;if(!w)return;var g=G(formed?0:w);sc(f,g.s)
 /* open: Luz and the chat sit in the middle of the stage; when the first fact comes in they slide left and the facts card takes the right
    (when the stage is too narrow for both, the card stays hidden rather than cover the chat) */
 function layChat(){var g=G(),on=facts&&facts.classList.contains("aa-on")&&g.room;col.classList.toggle("aa-hl-room",g.room);sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
- px("left",(g.cw-g.lw*g.s)/2-(on?(g.fw+g.pad*2)/2:0));
+ px("left",on?0:(g.cw-g.lw*g.s)/2);
  /* the app centres its chat box in the frame; the stage shows that band (plus the hint line under it), not the empty frame around it */
  var bt=(g.LH-g.cb)/2-28,bb=(g.LH+g.cb)/2+44;px("top",-bt*g.s);ask.style.height=Math.round((bb-bt)*g.s)+"px";want=f.style.cssText;}
 function fit(){if(open)return;if(desk())fitD();else fitP();}
