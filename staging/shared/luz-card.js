@@ -60,7 +60,10 @@ function holes(g,w){var L=(w-g.lw*g.s)/2,T=-g.crop*g.s,s=g.s,h=Math.round((g.end
   return [x+"px "+y+"px",(x+ww)+"px "+y+"px",(x+ww)+"px "+(y+hh)+"px",x+"px "+(y+hh)+"px",x+"px "+y+"px"].join(",");};
  gate.style.clipPath="polygon(evenodd,0 0,"+w+"px 0,"+w+"px "+h+"px,0 "+h+"px,0 0,"+r(cx-g.ow/2,g.top,g.ow,g.ow)+",0 0,"+r(cx-84,g.B-58,168,68)+",0 0)";}
 var want="";
-function fitD(){var g=G(),w=ask.clientWidth;if(!w)return;sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
+/* The app forms its orb when 45% of it is visible, and the stage's clip counts. Until then the frame is only as wide as the idle stage
+   (never under 905 px, where the app's layout changes); once formed, it widens to the chat's width. Same scale and height, so nothing moves. */
+var formed=false,seen=0;
+function fitD(){var g=G(),w=ask.clientWidth;if(!w)return;if(!formed){g.lw=Math.max(905,w/g.s);}sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
  px("left",(w-g.lw*g.s)/2);px("top",-g.crop*g.s);ask.style.height=Math.round((g.end-g.crop)*g.s)+"px";holes(g,w);want=f.style.cssText;}
 /* open: Luz and the chat sit in the middle of the stage; when the first fact comes in they slide left and the facts card takes the right
    (when the stage is too narrow for both, the card stays hidden rather than cover the chat) */
@@ -98,6 +101,10 @@ window.addEventListener("message",function(e){if(!e.isTrusted||!mine(e)||desk())
  if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(function(){colour(f);fit();},50);}});
 var mode=desk();function re(){if(desk()!==mode){mode=desk();if(!mode&&chat){chat=false;open=false;col.classList.remove("aa-hl-chat");}clear();want="";}if(chat)layChat();else fit();}
 window.addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(function(){if(!chat)re();}).observe(ask);
+function form(){if(formed)return;formed=true;if(!open)fitD();}
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=Date.now();io.disconnect();setTimeout(form,2600);}});},{threshold:.5});io.observe(ask);}else formed=true;
+/* a visitor reaching for the orb early: widen now, so a click gets the side-by-side chat (the dots have mostly formed by 1.2 s) */
+col.addEventListener("pointerenter",function(){if(seen&&Date.now()-seen>1200)form();});
 fit();})();
 
 }
