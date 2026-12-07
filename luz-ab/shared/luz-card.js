@@ -43,9 +43,11 @@ function G(narrow){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||
  /* scale: never below what keeps the app's text readable (it needs a frame at least 1,024 px wide); the frame's height follows the stage
     (the app sizes its chat box at 66% of it, up to 580, and its orb at 40% idle / 32% open) */
  var cw=col.clientWidth-2*pad,wc=cw-fw-2*pad,H=chatH();
- /* the app's chat layout fills its frame (orb to chat box, ~88% of the width), so the facts card only fits beside a frame that leaves its
-    column free: frame as wide as the stage minus the card, as long as that keeps the text readable (scale 0.8+); otherwise no card */
- var room=wc/MINW>=.8,base=room?wc:cw,s=Math.min(.93,base/MINW),lw=Math.max(MINW,base/s),top=look(TD[LANG],lw,1),lw0=narrow?Math.max(905,narrow/s):lw,top0=look(TD[LANG],lw0,1);
+ /* Dec 7 (Berley): with all three showing, the chat box sits exactly in the middle of the stage, Luz on its left, the facts card on its right.
+    The frame is laid out 1,040 px wide; there, measured in the app, the chat box runs from 365 to 996 (centre 680.5) and the orb box starts
+    no further left than 40. Scale: the orb and the card must both fit beside the centred chat box, and the text stays readable (0.8+).
+    Too narrow for that: no card, and Luz and the chat are centred together as before. */
+ var lw=MINW,CC=680.5,sOrb=(cw/2)/(CC-40),sCard=(cw/2-pad-fw-24)/(996-CC),room=Math.min(sOrb,sCard)>=.8,s=room?Math.min(.93,sOrb,sCard):Math.min(.93,cw/lw),top=look(TD[LANG],lw,1),lw0=narrow?Math.max(905,narrow/s):lw,top0=look(TD[LANG],lw0,1);
  /* the frame must be tall enough to hold the button with its air under it (French text is longer, so the orb starts lower):
     top + 39.7% of the frame + 104 + 56 <= the frame height (20 px spare) */
  var LH=Math.round(Math.max(640,Math.min(880,H/s),(Math.max(top,top0)+180)/.603)),cb=Math.min(580,.66*LH);   /* same height before and after the orb forms */
@@ -64,10 +66,9 @@ var want="";
 var formed=false,seen=0;
 function fitD(){var w=ask.clientWidth;if(!w)return;var g=G(formed?0:w);sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
  px("left",(w-g.lw*g.s)/2);px("top",-g.crop*g.s);ask.style.height=Math.round((g.end-g.crop)*g.s)+"px";holes(g,w);want=f.style.cssText;}
-/* open: Luz and the chat sit in the middle of the stage; when the first fact comes in they slide left and the facts card takes the right
-   (when the stage is too narrow for both, the card stays hidden rather than cover the chat) */
-function layChat(){var g=G(),on=facts&&facts.classList.contains("aa-on")&&g.room;col.classList.toggle("aa-hl-room",g.room);sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
- px("left",on?0:(g.cw-g.lw*g.s)/2);
+/* open: the chat box in the middle, Luz on its left; the facts card fades in on its right when Luz learns something */
+function layChat(){var g=G();col.classList.toggle("aa-hl-room",g.room);sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
+ px("left",g.room?g.cw/2-680.5*g.s:(g.cw-g.lw*g.s)/2);   /* chat box centred; the card appears beside it without moving anything */
  /* the app centres its chat box in the frame; the stage shows that band (plus the hint line under it), not the empty frame around it */
  var bt=(g.LH-g.cb)/2-28,bb=(g.LH+g.cb)/2+44;px("top",-bt*g.s);ask.style.height=Math.round((bb-bt)*g.s)+"px";want=f.style.cssText;}
 function fit(){if(open)return;if(desk())fitD();else fitP();}
@@ -94,7 +95,7 @@ var wasIn=false;setInterval(function(){var inF=document.activeElement===f;if(inF
 function undoFS(){if(document.body.classList.contains("luz-fs"))window.dispatchEvent(new MessageEvent("message",{data:{type:"luz:fullscreen",on:false},origin:"https://app.artelagency.com"}));}
 /* What Luz has learned: the app posts {type:"luz:fact",field,value} (or {type:"luz:lead",fields:{...}}). Each value appears as it's given. */
 function fact(k,v){if(!facts||v==null||v==="")return;k=String(k).toLowerCase().replace(/[^a-z]/g,"");var al={contactname:"name",fullname:"name",firstname:"name",companyname:"company",business:"company",entreprise:"company",courriel:"email",telephone:"phone",tel:"phone",site:"website",url:"website",need:"need",notes:"need",goal:"need",besoin:"need"};k=al[k]||k;
- var row=facts.querySelector('[data-f="'+k+'"]');if(!row)return;var el=row.querySelector("dd");if(el.textContent===String(v))return;el.textContent=String(v).slice(0,80);row.classList.remove("aa-new");void row.offsetWidth;row.classList.add("aa-new","aa-has");if(!facts.classList.contains("aa-on")){facts.classList.add("aa-on");if(chat)layChat();}}
+ var row=facts.querySelector('[data-f="'+k+'"]');if(!row)return;var el=row.querySelector("dd");if(el.textContent===String(v))return;el.textContent=String(v).slice(0,80);row.classList.remove("aa-new");void row.offsetWidth;row.classList.add("aa-new","aa-has");facts.classList.add("aa-on");}
 window.addEventListener("message",function(e){if(!e.isTrusted||!mine(e))return;var d=e.data||{};
  if(d.type==="luz:fact"){fact(d.field||d.key,d.value);return;}if(d.type==="luz:lead"&&d.fields){for(var k in d.fields)fact(k,d.fields[k]);return;}
  if(!desk())return;
