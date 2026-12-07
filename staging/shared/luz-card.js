@@ -21,24 +21,21 @@ function go(){var sec=document.getElementById("cta-chatbot"),wrap=document.getEl
    the only size change is the app's own (its orb goes from 40% to 32% of the frame height as it slides left). */
 (function(){var ask=document.getElementById("aa-hl-ask"),open=false,chat=false,over=false,col=ask.closest(".aa-ask-col"),pick=col&&col.querySelector(".aa-pick-out"),facts=col&&col.querySelector(".aa-hl-facts"),MINW=1040;   /* the app goes phone-style at 1,024 px and under */
 var desk=function(){return innerWidth>=992&&!!col&&!!pick;},mine=function(e){return /artelagency\.com$/.test((e.origin||"").replace(/^https?:\/\//,"").split(":")[0]);};
-    const lerp = (T, w) => { if (w <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (w <= T[i][0]) { const [a, va] = T[i - 1], [b, vb] = T[i]; return va + (vb - va) * (w - a) / (b - a); } return T[T.length - 1][1]; };
-    const LEDE = [[340, 218], [420, 196], [520, 179], [600, 189], [720, 204], [900, 220]];      // bottom of the app's paragraph, measured
-    // Nov 5 (Berley): "Replies in seconds · EN / FR" sits 10 px under the Talk to Luz button, so the crop has to land right on the button.
-    // The app's layout jumps at 371, 509 and 901 px wide, so the button bottom is measured every 10 px and never blended across a jump.
-    const SEG = [[[300, 634], [370, 634]],
-      [[371, 612], [410, 612], [420, 617], [430, 623], [440, 628], [450, 633], [460, 639], [470, 644], [480, 649], [490, 655], [500, 662], [508, 667]],
-      [[509, 646], [510, 647], [520, 653], [530, 660], [540, 666], [550, 673], [560, 680], [570, 686], [580, 693], [590, 699], [600, 706], [610, 712], [620, 719], [630, 726], [640, 732], [650, 735], [660, 736], [670, 737], [680, 739], [690, 740], [700, 741], [720, 744], [740, 746], [760, 749], [780, 751], [800, 754], [820, 756], [840, 759], [860, 761], [880, 764], [900, 766]],
-      [[901, 700], [920, 701], [940, 702], [960, 704], [980, 705], [1000, 706], [1040, 709], [1080, 711], [1120, 714], [1160, 716], [1200, 719]]];
-    const btnBottom = (w) => { w = Math.floor(w); const S = SEG.find((s) => w <= s[s.length - 1][0]) || SEG[SEG.length - 1]; return lerp(S, w); };
+/* Measured in the app itself (Dec 7), per language: where the orb box starts (and, on phones, where Talk to Luz ends) at each frame width.
+   Phones: frame 640 px tall. Computers: any height (the orb is 39.7% of it, Talk to Luz ends 104 px under the orb box).
+   Values are never blended across a layout jump (more than 8 px between two samples): the nearer sample is used. */
+var LANG=(/[?&]lang=fr/.test(f.getAttribute("src")||"")||/^\/fr-ca(\/|$)/.test(location.pathname))?"fr":"en";
+var TP={"en":[[340,298,634],[360,298,634],[380,276,612],[400,276,612],[420,276,615],[440,276,626],[460,276,636],[480,276,647],[500,277,659],[520,258,651],[540,261,664],[560,263,677],[580,266,690],[600,268,703],[620,271,716],[640,273,729],[660,276,736],[680,278,738],[700,281,741],[720,283,743],[740,286,746],[760,288,748],[780,291,751],[800,293,753],[820,296,756],[840,298,758],[860,301,761],[880,303,763],[900,306,766]],"fr":[[340,328,664],[360,298,634],[380,298,634],[400,298,634],[420,276,615],[440,276,626],[460,276,636],[480,276,647],[500,277,659],[520,280,672],[540,282,685],[560,285,699],[580,266,690],[600,268,703],[620,271,716],[640,273,729],[660,276,736],[680,278,738],[700,281,741],[720,283,743],[740,286,746],[760,288,748],[780,291,751],[800,293,753],[820,296,756],[840,298,758],[860,301,761],[880,303,763],[900,306,766]]},TD={"en":[[905,278],[1000,284],[1100,290],[1200,296],[1300,305],[1320,307],[1400,309],[1460,312],[1500,312],[2400,312]],"fr":[[905,334],[1000,346],[1100,359],[1200,371],[1300,387],[1320,388],[1340,413],[1400,416],[1460,419],[1480,420],[1500,339],[2400,339]]};
+function look(T,w,k){if(w<=T[0][0])return T[0][k];for(var i=1;i<T.length;i++)if(w<=T[i][0]){var a=T[i-1],b=T[i];if(Math.abs(b[k]-a[k])>8)return (w-a[0]<b[0]-w)?a[k]:b[k];return a[k]+(b[k]-a[k])*(w-a[0])/(b[0]-a[0]);}return T[T.length-1][k];}
 
 function clear(){["top","left","width","height","min-height","transform","transform-origin","opacity","transition"].forEach(function(p){f.style.removeProperty(p);});}
 function colour(el){var sw=document.querySelector(".luz-sw[aria-checked=true]"),v=sw&&sw.getAttribute("data-f");if(v)el.style.filter=v==="none"?"":v;}
 function sc(el,s){el.style.setProperty("transform-origin","0 0","important");el.style.setProperty("transform",s!==1?"scale("+s.toFixed(4)+")":"none","important");}
 function px(p,v){f.style.setProperty(p,(typeof v==="number"?v.toFixed(1)+"px":v),"important");}
 /* phones */
-function geomP(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=w/s;crop=Math.round(lerp(LEDE,LW)+14+44);end=Math.floor(btnBottom(LW)+9);s=Math.min(1.25,H/(end-crop),w/340);}return{s:s,crop:crop,end:end,lw:LW};}   /* the measured tables start at 340 px wide: never lay the app out narrower (it wraps its text and the button drops out of the crop) */
+var PH=640;function geomP(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=w/s;var tp=look(TP[LANG],LW,1),cb=look(TP[LANG],LW,2);crop=Math.round(tp-40);end=Math.round(cb+40);s=Math.min(1.25,H/(end-crop),w/340);}return{s:s,crop:crop,end:end,lw:LW};}   /* never narrower than 340 px, the first measured width */
 function fitP(){ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var g=geomP(w,H);sc(f,g.s);
- px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",g.end);px("height",g.end);px("top",-g.crop*g.s);   /* as tall as the button's bottom, as on /luz (the tables were measured that way; a taller frame grows the orb and pushes the button out) */
+ px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",0);px("height",PH);px("top",-g.crop*g.s);   /* 640 px tall, as measured */
  ask.style.height=Math.min(H,Math.round((g.end-g.crop)*g.s))+"px";want=f.style.cssText;}
 /* computers: one geometry for idle and chat */
 function chatH(){return Math.round(Math.max(600,Math.min(820,innerHeight*.78)));}
@@ -48,17 +45,14 @@ function G(){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||0,fw=M
  var cw=col.clientWidth-2*pad,wc=cw-fw-pad,H=chatH(),s=Math.min(.93,cw/MINW),LH=Math.round(Math.max(640,Math.min(880,H/s))),lw=Math.max(MINW,cw/s),cb=Math.min(580,.66*LH);
  /* room for the facts card to the right of Luz and the chat (the app's content is about 900 px wide) */
  var room=900*s+fw+pad*2<=cw;
- /* idle crop, measured in the app at 1,024+ px wide: its paragraph ends at LEDE, the orb box (#luz-root, 40% of the frame height,
-    240 to 410 px) starts 90 px under it, Talk to Luz (48 px tall, 135 wide) ends 71 px under the orb box (checked on staging at 880 px tall). The stage shows the orb and button
-    with the same space above the orb as under the button. */
- var ow=Math.max(240,Math.min(410,.4*LH)),lede=lerp(LEDE,lw),top=lede+90,B=top+ow+71,crop=Math.round(top-56),end=Math.round(B+56);   /* 56 px of air above the orb and under the button */
+ var ow=.397*LH,top=look(TD[LANG],lw,1),B=top+ow+104,crop=Math.round(top-56),end=Math.round(B+56);   /* 56 px of air above the orb and under the button */
  return{s:s,lw:lw,wc:wc,cw:cw,H:H,LH:LH,cb:cb,room:room,fw:fw,pad:pad,crop:crop,end:end,ow:ow,top:top,B:B};}
 /* Only the orb and the button start a chat in the app; a click anywhere else in the stage lands on this see-through layer (the page keeps
    scrolling over it), so the stage never opens without the app opening too. */
 var gate=document.createElement("div");gate.className="aa-hl-gate";gate.setAttribute("aria-hidden","true");ask.appendChild(gate);
 function holes(g,w){var L=(w-g.lw*g.s)/2,T=-g.crop*g.s,s=g.s,h=Math.round((g.end-g.crop)*s),cx=g.lw/2,r=function(x,y,ww,hh){x=L+x*s;y=T+y*s;ww*=s;hh*=s;
   return [x+"px "+y+"px",(x+ww)+"px "+y+"px",(x+ww)+"px "+(y+hh)+"px",x+"px "+(y+hh)+"px",x+"px "+y+"px"].join(",");};
- gate.style.clipPath="polygon(evenodd,0 0,"+w+"px 0,"+w+"px "+h+"px,0 "+h+"px,0 0,"+r(cx-g.ow/2,g.top,g.ow,g.ow)+",0 0,"+r(cx-84,g.B-58,168,68)+",0 0)";}
+ gate.style.clipPath="polygon(evenodd,0 0,"+w+"px 0,"+w+"px "+h+"px,0 "+h+"px,0 0,"+r(cx-g.ow/2,g.top,g.ow,g.ow)+",0 0,"+r(cx-86,g.B-56,172,64)+",0 0)";}
 var want="";
 /* The app forms its orb when 45% of it is visible, and the stage's clip counts. Until then the frame is only as wide as the idle stage
    (never under 905 px, where the app's layout changes); once formed, it widens to the chat's width. Same scale and height, so nothing moves. */
