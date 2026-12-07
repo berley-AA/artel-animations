@@ -38,7 +38,7 @@ function px(p,v){f.style.setProperty(p,(typeof v==="number"?v.toFixed(1)+"px":v)
 /* phones */
 function geomP(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=w/s;crop=Math.round(lerp(LEDE,LW)+14+44);end=Math.floor(btnBottom(LW)+9);s=Math.min(1.25,H/(end-crop));}return{s:s,crop:crop,end:end,lw:LW};}
 function fitP(){ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var g=geomP(w,H);sc(f,g.s);
- px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",g.end);f.style.removeProperty("height");px("top",-g.crop*g.s);
+ px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",g.end);px("height",g.end);px("top",-g.crop*g.s);   /* as tall as the button's bottom, as on /luz (the tables were measured that way; a taller frame grows the orb and pushes the button out) */
  ask.style.height=Math.min(H,Math.round((g.end-g.crop)*g.s))+"px";}
 /* computers: one geometry for idle and chat */
 function chatH(){return Math.round(Math.max(600,Math.min(820,innerHeight*.78)));}
