@@ -132,6 +132,9 @@ fit();})();
 '''
 def js():
     s = read('js', '43-luz-pick-js.js') + '\n' + read('js', '48-ctl-js.js')
+    # Dec 7 (Berley): on the homepage Luz starts in Artel orange (the first swatch, no filter); /luz keeps Ember
+    assert s.count('pick(bs[Math.floor(bs.length/2)]);') == 1
+    s = s.replace('pick(bs[Math.floor(bs.length/2)]);', 'pick(bs[0]);')
     return s.replace('getElementById("luzChat")', 'getElementById("aa-chat-iframe")') + CROP
 CASES_URL = 'https://berley-aa.github.io/artel-animations/live/luz/assets/'
 def cases_css():
