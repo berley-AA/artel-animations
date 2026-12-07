@@ -36,7 +36,7 @@ function colour(el){var sw=document.querySelector(".luz-sw[aria-checked=true]"),
 function sc(el,s){el.style.setProperty("transform-origin","0 0","important");el.style.setProperty("transform",s!==1?"scale("+s.toFixed(4)+")":"none","important");}
 function px(p,v){f.style.setProperty(p,(typeof v==="number"?v.toFixed(1)+"px":v),"important");}
 /* phones */
-function geomP(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=w/s;crop=Math.round(lerp(LEDE,LW)+14+44);end=Math.floor(btnBottom(LW)+9);s=Math.min(1.25,H/(end-crop));}return{s:s,crop:crop,end:end,lw:LW};}
+function geomP(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=w/s;crop=Math.round(lerp(LEDE,LW)+14+44);end=Math.floor(btnBottom(LW)+9);s=Math.min(1.25,H/(end-crop),w/340);}return{s:s,crop:crop,end:end,lw:LW};}   /* the measured tables start at 340 px wide: never lay the app out narrower (it wraps its text and the button drops out of the crop) */
 function fitP(){ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var g=geomP(w,H);sc(f,g.s);
  px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",g.end);px("height",g.end);px("top",-g.crop*g.s);   /* as tall as the button's bottom, as on /luz (the tables were measured that way; a taller frame grows the orb and pushes the button out) */
  ask.style.height=Math.min(H,Math.round((g.end-g.crop)*g.s))+"px";want=f.style.cssText;}
