@@ -45,16 +45,16 @@ function chatH(){return Math.round(Math.max(600,Math.min(820,innerHeight*.78)));
 function G(){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||0,fw=Math.round(Math.max(220,Math.min(280,innerWidth*.19)));col.style.setProperty("--aa-fw",fw+"px");
  var wc=col.clientWidth-2*pad-fw-pad,H=chatH(),s=Math.min(1,H/LH,wc/MINW),lw=Math.max(MINW,wc/s);
  /* idle crop, measured in the app at 1,024+ px wide: its paragraph ends at LEDE, the orb box (#luz-root, 40% of the frame height,
-    240 to 410 px) starts 90 px under it, Talk to Luz (48 px tall, 135 wide) starts 56 px under the orb. The stage shows the orb and button
+    240 to 410 px) starts 90 px under it, Talk to Luz (48 px tall, 135 wide) ends 71 px under the orb box (checked on staging at 880 px tall). The stage shows the orb and button
     with the same space above the orb as under the button. */
- var ow=Math.max(240,Math.min(410,.4*LH)),lede=lerp(LEDE,lw),top=lede+90,B=top+ow+56+48,crop=Math.round(lede+14+44),end=Math.round(B+(top-crop));
+ var ow=Math.max(240,Math.min(410,.4*LH)),lede=lerp(LEDE,lw),top=lede+90,B=top+ow+71,crop=Math.round(lede+14+44),end=Math.round(B+(top-crop));
  return{s:s,lw:lw,wc:wc,H:H,crop:crop,end:end,ow:ow,top:top,B:B};}
 /* Only the orb and the button start a chat in the app; a click anywhere else in the stage lands on this see-through layer (the page keeps
    scrolling over it), so the stage never opens without the app opening too. */
 var gate=document.createElement("div");gate.className="aa-hl-gate";gate.setAttribute("aria-hidden","true");ask.appendChild(gate);
 function holes(g,w){var L=(w-g.lw*g.s)/2,T=-g.crop*g.s,s=g.s,h=Math.round((g.end-g.crop)*s),cx=g.lw/2,r=function(x,y,ww,hh){x=L+x*s;y=T+y*s;ww*=s;hh*=s;
   return [x+"px "+y+"px",(x+ww)+"px "+y+"px",(x+ww)+"px "+(y+hh)+"px",x+"px "+(y+hh)+"px",x+"px "+y+"px"].join(",");};
- gate.style.clipPath="polygon(evenodd,0 0,"+w+"px 0,"+w+"px "+h+"px,0 "+h+"px,0 0,"+r(cx-g.ow/2,g.top,g.ow,g.ow)+",0 0,"+r(cx-84,g.B-54,168,60)+",0 0)";}
+ gate.style.clipPath="polygon(evenodd,0 0,"+w+"px 0,"+w+"px "+h+"px,0 "+h+"px,0 0,"+r(cx-g.ow/2,g.top,g.ow,g.ow)+",0 0,"+r(cx-84,g.B-58,168,68)+",0 0)";}
 var want="";
 function fitD(){var g=G(),w=ask.clientWidth;if(!w)return;sc(f,g.s);px("width",g.lw);px("height",LH);px("min-height",0);
  px("left",(w-g.lw*g.s)/2);px("top",-g.crop*g.s);ask.style.height=Math.round((g.end-g.crop)*g.s)+"px";holes(g,w);want=f.style.cssText;}
