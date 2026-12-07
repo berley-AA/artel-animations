@@ -35,17 +35,21 @@ function px(p,v){f.style.setProperty(p,(typeof v==="number"?v.toFixed(1)+"px":v)
 /* phones */
 var PH=640;function geomP(w,H){var s=1,LW=w,crop=0,end=0;for(var i=0;i<3;i++){LW=w/s;var tp=look(TP[LANG],LW,1),cb=look(TP[LANG],LW,2);crop=Math.round(tp-40);end=Math.round(cb+40);s=Math.min(1.25,H/(end-crop),w/340);}return{s:s,crop:crop,end:end,lw:LW};}   /* never narrower than 340 px, the first measured width */
 function fitP(){ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var g=geomP(w,H);sc(f,g.s);
- px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",0);px("height",PH);px("top",-g.crop*g.s);   /* 640 px tall, as measured */
+ px("width",g.lw);px("left",(w-g.lw*g.s)/2);px("min-height",0);px("height",Math.max(PH,g.end));px("top",-g.crop*g.s);   /* tall enough for the button and its air (the orb doesn't depend on the height on phones) */
  ask.style.height=Math.min(H,Math.round((g.end-g.crop)*g.s))+"px";want=f.style.cssText;}
 /* computers: one geometry for idle and chat */
 function chatH(){return Math.round(Math.max(600,Math.min(820,innerHeight*.78)));}
-function G(){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||0,fw=Math.round(Math.max(220,Math.min(280,innerWidth*.19)));col.style.setProperty("--aa-fw",fw+"px");
+function G(narrow){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||0,fw=Math.round(Math.max(220,Math.min(280,innerWidth*.19)));col.style.setProperty("--aa-fw",fw+"px");
  /* scale: never below what keeps the app's text readable (it needs a frame at least 1,024 px wide); the frame's height follows the stage
     (the app sizes its chat box at 66% of it, up to 580, and its orb at 40% idle / 32% open) */
- var cw=col.clientWidth-2*pad,wc=cw-fw-pad,H=chatH(),s=Math.min(.93,cw/MINW),LH=Math.round(Math.max(640,Math.min(880,H/s))),lw=Math.max(MINW,cw/s),cb=Math.min(580,.66*LH);
+ var cw=col.clientWidth-2*pad,wc=cw-fw-pad,H=chatH(),s=Math.min(.93,cw/MINW),lw=Math.max(MINW,cw/s),top=look(TD[LANG],lw,1),lw0=narrow?Math.max(905,narrow/s):lw,top0=look(TD[LANG],lw0,1);
+ /* the frame must be tall enough to hold the button with its air under it (French text is longer, so the orb starts lower):
+    top + 39.7% of the frame + 104 + 56 <= the frame height (20 px spare) */
+ var LH=Math.round(Math.max(640,Math.min(880,H/s),(Math.max(top,top0)+180)/.603)),cb=Math.min(580,.66*LH);   /* same height before and after the orb forms */
+ lw=lw0;top=top0;
  /* room for the facts card to the right of Luz and the chat (the app's content is about 900 px wide) */
  var room=900*s+fw+pad*2<=cw;
- var ow=.397*LH,top=look(TD[LANG],lw,1),B=top+ow+104,crop=Math.round(top-56),end=Math.round(B+56);   /* 56 px of air above the orb and under the button */
+ var ow=.397*LH,B=top+ow+104,crop=Math.round(top-56),end=Math.round(B+56);   /* 56 px of air above the orb and under the button */
  return{s:s,lw:lw,wc:wc,cw:cw,H:H,LH:LH,cb:cb,room:room,fw:fw,pad:pad,crop:crop,end:end,ow:ow,top:top,B:B};}
 /* Only the orb and the button start a chat in the app; a click anywhere else in the stage lands on this see-through layer (the page keeps
    scrolling over it), so the stage never opens without the app opening too. */
@@ -57,7 +61,7 @@ var want="";
 /* The app forms its orb when 45% of it is visible, and the stage's clip counts. Until then the frame is only as wide as the idle stage
    (never under 905 px, where the app's layout changes); once formed, it widens to the chat's width. Same scale and height, so nothing moves. */
 var formed=false,seen=0;
-function fitD(){var g=G(),w=ask.clientWidth;if(!w)return;if(!formed){g.lw=Math.max(905,w/g.s);}sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
+function fitD(){var w=ask.clientWidth;if(!w)return;var g=G(formed?0:w);sc(f,g.s);px("width",g.lw);px("height",g.LH);px("min-height",0);
  px("left",(w-g.lw*g.s)/2);px("top",-g.crop*g.s);ask.style.height=Math.round((g.end-g.crop)*g.s)+"px";holes(g,w);want=f.style.cssText;}
 /* open: Luz and the chat sit in the middle of the stage; when the first fact comes in they slide left and the facts card takes the right
    (when the stage is too narrow for both, the card stays hidden rather than cover the chat) */
