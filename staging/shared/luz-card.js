@@ -48,16 +48,18 @@ function layOrb(){if(!ow)return;var c=col.getBoundingClientRect(),p=pick.getBoun
 function layChat(){ask.style.removeProperty("height");var H=ask.clientHeight,w=ask.clientWidth,s=Math.min(1,H/CH);
  f.style.setProperty("transform-origin","0 0","important");f.style.setProperty("transform",s!==1?"scale("+s.toFixed(4)+")":"none","important");f.style.setProperty("top","0","important");
  f.style.setProperty("width",(w/s).toFixed(1)+"px","important");f.style.setProperty("height",(H/s).toFixed(1)+"px","important");f.style.setProperty("min-height","0","important");layOrb();}
-function openChat(){chat=true;open=true;mkOrb();col.classList.add("aa-hl-chat");f.style.setProperty("opacity","0","important");layChat();
+function openChat(){chat=true;open=true;mkOrb();var ov=document.getElementById("aa-chat-ov");if(ov)ov.style.display="none";col.classList.add("aa-hl-chat");f.style.setProperty("opacity","0","important");layChat();
  requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.setProperty("transition","opacity .32s ease .12s","important");f.style.setProperty("opacity","1","important");if(ow)ow.classList.add("on");});});}
 function closeChat(){chat=false;open=false;col.classList.remove("aa-hl-chat");if(ow)ow.classList.remove("on");clear();setTimeout(function(){colour(f);fit();},50);}
-window.addEventListener("message",function(e){if(!mine(e))return;
+/* The embed's full-screen listener runs first (it was registered first). On desktop we hand the page straight back with the embed's own
+   "close" path (same message, sent from here, in the same task, so nothing paints in between), then open the chat in the stage. */
+function undoFS(){if(document.body.classList.contains("luz-fs"))window.dispatchEvent(new MessageEvent("message",{data:{type:"luz:fullscreen",on:false},origin:"https://app.artelagency.com"}));}
+window.addEventListener("message",function(e){if(!e.isTrusted||!mine(e))return;
  if(orb&&e.source===orb.contentWindow){e.stopImmediatePropagation();return;}   /* the orb copy talks to nobody */
  var d=e.data||{};if(!desk()){return;}
- if(d.type==="luz:fullscreen"){e.stopImmediatePropagation();if(d.on)openChat();else closeChat();return;}
- if(chat&&d.source==="artel-frontend")e.stopImmediatePropagation();   /* keep the chat at the stage's size */
+ if(d.type==="luz:fullscreen"){if(d.on){undoFS();openChat();[80,360,700].forEach(function(t){setTimeout(function(){if(chat){undoFS();layChat();}},t);});}else closeChat();return;}
 },true);
-window.addEventListener("message",function(e){if(!mine(e))return;var d=e.data||{};
+window.addEventListener("message",function(e){if(!e.isTrusted||!mine(e)||desk())return;var d=e.data||{};
  if(d&&d.type==="luz:fullscreen"){open=!!d.on;if(open)clear();else setTimeout(function(){colour(f);fit();},50);}});
 function re(){if(chat)layChat();else fit();}
 window.addEventListener("resize",re);if(window.ResizeObserver)new ResizeObserver(re).observe(ask);
