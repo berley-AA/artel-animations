@@ -47,7 +47,7 @@ function G(){var cs=getComputedStyle(col),pad=parseFloat(cs.paddingLeft)||0,fw=M
  /* idle crop, measured in the app at 1,024+ px wide: its paragraph ends at LEDE, the orb box (#luz-root, 40% of the frame height,
     240 to 410 px) starts 90 px under it, Talk to Luz (48 px tall, 135 wide) ends 71 px under the orb box (checked on staging at 880 px tall). The stage shows the orb and button
     with the same space above the orb as under the button. */
- var ow=Math.max(240,Math.min(410,.4*LH)),lede=lerp(LEDE,lw),top=lede+90,B=top+ow+71,crop=Math.round(lede+14+44),end=Math.round(B+(top-crop));
+ var ow=Math.max(240,Math.min(410,.4*LH)),lede=lerp(LEDE,lw),top=lede+90,B=top+ow+71,crop=Math.round(top-44),end=Math.round(B+44);   /* 44 px of air above the orb and under the button */
  return{s:s,lw:lw,wc:wc,H:H,crop:crop,end:end,ow:ow,top:top,B:B};}
 /* Only the orb and the button start a chat in the app; a click anywhere else in the stage lands on this see-through layer (the page keeps
    scrolling over it), so the stage never opens without the app opening too. */
