@@ -19,7 +19,7 @@ function go(){var sec=document.getElementById("cta-chatbot"),wrap=document.getEl
    talking states). So the frame is laid out at the chat's final size from the start (at least 1,024 px wide, 880 px tall) and scaled to the
    stage; idle only moves it up to show the orb and button. Opening and closing never resize or rescale the frame, so the orb never jumps:
    the only size change is the app's own (its orb goes from 40% to 32% of the frame height as it slides left). */
-(function(){var ask=document.getElementById("aa-hl-ask"),open=false,chat=false,over=false,col=ask.closest(".aa-ask-col"),pick=col&&col.querySelector(".aa-pick-out"),facts=col&&col.querySelector(".aa-hl-facts"),MINW=1024;
+(function(){var ask=document.getElementById("aa-hl-ask"),open=false,chat=false,over=false,col=ask.closest(".aa-ask-col"),pick=col&&col.querySelector(".aa-pick-out"),facts=col&&col.querySelector(".aa-hl-facts"),MINW=1040;   /* the app goes phone-style at 1,024 px and under */
 var desk=function(){return innerWidth>=992&&!!col&&!!pick;},mine=function(e){return /artelagency\.com$/.test((e.origin||"").replace(/^https?:\/\//,"").split(":")[0]);};
     const lerp = (T, w) => { if (w <= T[0][0]) return T[0][1]; for (let i = 1; i < T.length; i++) if (w <= T[i][0]) { const [a, va] = T[i - 1], [b, vb] = T[i]; return va + (vb - va) * (w - a) / (b - a); } return T[T.length - 1][1]; };
     const LEDE = [[340, 218], [420, 196], [520, 179], [600, 189], [720, 204], [900, 220]];      // bottom of the app's paragraph, measured
