@@ -43,7 +43,8 @@ function fit(){if(open)return;ask.style.removeProperty("height");var H=ask.clien
    the chat box is a box. The app sizes its chat box at 66% of its frame height (max 580) and its orb at 32%, so the frame is laid out
    880 px tall and scaled to the stage: about a 475 px chat box and a 230 px orb on a laptop (Dec 7, Berley). */
 var LH=880;function chatH(){return Math.round(Math.max(600,Math.min(820,innerHeight*.78)));}
-function layChat(){ask.style.height=chatH()+"px";var H=ask.clientHeight,w=ask.clientWidth;if(!H||!w)return;var s=Math.min(1,H/LH,w/MINW);sc(f,s);
+function layChat(){var H=chatH(),w=ask.clientWidth;ask.style.height=H+"px";   /* the target height, not the height mid-transition */
+ if(!H||!w)return;var s=Math.min(1,H/LH,w/MINW);sc(f,s);
  f.style.setProperty("top","0","important");f.style.setProperty("left","0","important");f.style.setProperty("width",(w/s).toFixed(1)+"px","important");
  f.style.setProperty("height",(H/s).toFixed(1)+"px","important");f.style.setProperty("min-height","0","important");}
 function openChat(){if(chat)return;chat=true;open=true;ask.style.height=ask.clientHeight+"px";void ask.offsetHeight;col.classList.add("aa-hl-chat");layChat();}
