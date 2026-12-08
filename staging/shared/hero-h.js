@@ -9,15 +9,15 @@
   var FR=/^\/fr-ca/.test(location.pathname);
   var T=FR?{l:[[['Des',0],['agents IA',1],['et',0],['des',0],['logiciels',1]],[['qui',0],['font',0],['croître',0],['votre',0],['entreprise.',0]]],
             s:['Des agents qui répondent, soumissionnent et réservent.','Des logiciels qui aident votre équipe à vendre plus.'],
-            b:'Voir si je me qualifie',g:'Voir les résultats'}
+            b:'Voir si je me qualifie',g:'Voir les résultats',k:[['5 jours → 3 s','Délai de réponse'],['5 $ → 0,15 $','Par demande réglée par l’IA'],['4,5/5','Satisfaction quand l’IA règle'],['890','Conversations en novembre']],ks:'Montreal Weights, nov. 2026. Données Voiceflow; satisfaction notée par IA.'}
           :{l:[[['AI agents',1],['and',0],['software',1]],[['that',0],['grow',0],['your',0],['business.',0]]],
             s:['Agents that answer, quote and book.','Software that helps your team sell more.'],
-            b:'See if I qualify',g:'See the results'};
+            b:'See if I qualify',g:'See the results',k:[['5 days → 3 s','Reply time'],['$5 → 15¢','Per ticket the AI solves'],['4.5/5','Satisfaction when the AI solves it'],['890','Conversations in November']],ks:'Montreal Weights, Nov 2026. Voiceflow data; satisfaction scored by AI.'};
   var css=''+
   'html body section.nx-hh,html body section#hero.nx-hh{display:flex;flex-direction:column;padding:76px var(--hr,40px) 0 var(--hl,40px)!important;height:100vh!important;min-height:640px!important;max-height:none!important}'+
   'section.nx-hh .hh-h1{margin:20px 0 0;font-weight:300;line-height:.9;letter-spacing:-.045em}'+
   'section.nx-hh .hh-l{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}'+
-  'section.nx-hh .hh-h1 b{font-weight:600}'+
+  'section.nx-hh .hh-h1 b{font-weight:600}'+/* Dec 8 (Berley): Montreal Weights proof row at the top of the card */'html body section.nx-hh .hh-k{position:absolute;z-index:3;top:96px;left:var(--hl,40px);right:var(--hr,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px;row-gap:16px;color:#F1F1EE}'+'section.nx-hh .hh-k b{display:block;font-weight:500;font-size:clamp(22px,2.3vw,44px);line-height:1;letter-spacing:-.03em;white-space:nowrap}'+'section.nx-hh .hh-k span{display:block;margin-top:8px;font-size:clamp(13px,.9vw,16px);line-height:1.3;opacity:.85}'+'section.nx-hh .hh-k small{grid-column:1/-1;font-size:12px;opacity:.7}'+'@media (max-width:991px){html body section.nx-hh .hh-k{top:84px;left:24px;right:24px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}section.nx-hh .hh-k b{font-size:22px}}'+
   'section.nx-hh .hh-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:32px;align-items:center;margin-top:28px;flex:0 0 auto}'+
   'section.nx-hh .hh-row p{margin:0;font-size:clamp(15px,1.1vw,19px);line-height:1.35;font-weight:500;color:#1A1B1F}'+
   'section.nx-hh .hh-btns{display:flex;gap:12px;justify-self:end}'+
@@ -41,7 +41,7 @@
     if(sec.classList.contains('nx-hh'))return;
     var img=sec.querySelector('.nx-img');if(!img)return;
     sec.classList.remove('nx-d');sec.classList.add('nx-hh');
-    sec.innerHTML='<div role="heading" aria-level="1" class="hh-h1 rv" style="--d:.3s">'+line(T.l[0])+line(T.l[1])+'</div>'+
+    sec.innerHTML='<div class="hh-k rv" style="--d:.8s">'+T.k.map(function(k){return '<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('')+'<small>'+T.ks+'</small></div>'+'<div role="heading" aria-level="1" class="hh-h1 rv" style="--d:.3s">'+line(T.l[0])+line(T.l[1])+'</div>'+
       '<div class="hh-row"><p class="rv" style="--d:.55s">'+T.s[0]+'</p><p class="rv" style="--d:.62s">'+T.s[1]+'</p>'+
       '<div class="hh-btns rv" style="--d:.7s"><a class="nx-btn hh-btn hh-o" href="#cta-chatbot">'+T.b+'</a><a class="nx-btn hh-btn hh-g" href="#selected-work">'+T.g+'</a></div></div>'+
       '<div class="hh-ph rvc" style="--d:.4s">'+img.outerHTML+'</div>';
