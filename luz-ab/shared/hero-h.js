@@ -14,7 +14,7 @@
             s:['Agents that answer, quote and book.','Software that helps your team sell more.'],
             b:'See if I qualify',g:'See the results'};
   var css=''+
-  'section.nx-hh{display:flex;flex-direction:column;padding:76px var(--hr,40px) 0 var(--hl,40px)!important;height:100vh;min-height:640px}'+
+  'html body section.nx-hh,html body section#hero.nx-hh{display:flex;flex-direction:column;padding:76px var(--hr,40px) 0 var(--hl,40px)!important;height:100vh!important;min-height:640px!important;max-height:none!important}'+
   'section.nx-hh .hh-h1{margin:28px 0 0;font-weight:300;line-height:.9;letter-spacing:-.045em;color:#1A1B1F}'+
   'section.nx-hh .hh-l{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}'+
   'section.nx-hh .hh-h1 b{font-weight:600}'+
@@ -27,7 +27,7 @@
   'html body section.nx-hh a.nx-btn.hh-btn:focus-visible{outline:2px solid #1A1B1F;outline-offset:3px}'+
   'section.nx-hh .hh-ph{position:relative;margin:40px 0 40px;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:24px;background:#3A342E}'+
   'section.nx-hh .hh-ph .nx-img{object-position:55% 34%}'+
-  '@media(max-width:991px){section.nx-hh{height:auto;min-height:100svh;padding:88px 20px 32px!important}'+
+  '@media(max-width:991px){html body section.nx-hh,html body section#hero.nx-hh{height:auto!important;min-height:100svh!important;padding:88px 20px 32px!important}'+
    'section.nx-hh .hh-l{white-space:normal;text-align:left;text-align-last:left}'+
    'section.nx-hh .hh-h1{font-size:clamp(44px,13vw,96px)!important;line-height:.95}'+
    'section.nx-hh .hh-row{grid-template-columns:1fr;row-gap:12px;margin-top:28px}'+
