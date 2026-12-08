@@ -15,7 +15,7 @@
             b:'See if I qualify',g:'See the results'};
   var css=''+
   'html body section.nx-hh,html body section#hero.nx-hh{display:flex;flex-direction:column;padding:76px var(--hr,40px) 0 var(--hl,40px)!important;height:100vh!important;min-height:640px!important;max-height:none!important}'+
-  'section.nx-hh .hh-h1{margin:20px 0 0;font-weight:300;line-height:.9;letter-spacing:-.045em;color:#1A1B1F}'+
+  'section.nx-hh .hh-h1{margin:20px 0 0;font-weight:300;line-height:.9;letter-spacing:-.045em}'+
   'section.nx-hh .hh-l{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}'+
   'section.nx-hh .hh-h1 b{font-weight:600}'+
   'section.nx-hh .hh-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:32px;align-items:center;margin-top:28px;flex:0 0 auto}'+
@@ -32,7 +32,8 @@
    'section.nx-hh .hh-h1{font-size:clamp(44px,13vw,96px)!important;line-height:.95}'+
    'section.nx-hh .hh-row{grid-template-columns:1fr;row-gap:12px;margin-top:28px}'+
    'section.nx-hh .hh-btns{justify-self:start;flex-wrap:wrap;margin-top:8px}'+
-   'section.nx-hh .hh-ph{margin:28px 0 0;height:44vh;flex:0 0 auto;border-radius:20px}}';
+   'section.nx-hh .hh-ph{margin:28px 0 0;height:44vh;flex:0 0 auto;border-radius:20px}}'+
+  '/* Dec 7 (Berley): the photo fills the whole hero as its background; text in paper white over a dark wash for contrast; dark section ground so the navbar ink turns white */'+'html body section.nx-hh,html body section#hero.nx-hh{background:#2B2723!important;color:#F1F1EE}'+'section.nx-hh .hh-ph{position:absolute!important;inset:0;margin:0!important;border-radius:0!important;height:auto!important;z-index:0}'+'section.nx-hh .hh-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.62) 0%,rgba(10,10,12,.42) 45%,rgba(10,10,12,.08) 75%,rgba(10,10,12,0) 100%);pointer-events:none}'+'section.nx-hh .hh-h1,section.nx-hh .hh-row{position:relative;z-index:1}'+'section.nx-hh .hh-h1,section.nx-hh .hh-row p{color:#F1F1EE!important}'+'html body section.nx-hh a.hh-g{border-color:rgba(241,241,238,.6)!important;color:#F1F1EE!important}'+'html body section.nx-hh a.nx-btn.hh-btn:focus-visible{outline-color:#F1F1EE}'+'@media(max-width:991px){section.nx-hh .hh-ph{height:auto!important}}';
   var st=document.createElement('style');st.id='aaHeroH';st.textContent=css;document.head.appendChild(st);
   function line(ws){return '<span class="hh-l">'+ws.map(function(w){return w[1]?'<b>'+w[0].replace(/ /g,'\u00a0')+'</b>':w[0]}).join(' ')+'</span>'}
   function build(sec){
