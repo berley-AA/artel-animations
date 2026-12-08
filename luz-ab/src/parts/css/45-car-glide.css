@@ -1,5 +1,8 @@
-/* Nov 5: switching between the Watch Luz work cards. Apple slides flat cards and shrinks one pill while the next grows. Ours: the card in front comes forward and the others ease back and dim, the clip moves a little slower than its frame, and a dark ink drop stretches from one dot to the next (its front first, then its tail). */
+/* Nov 5: switching between the Watch Luz work cards. The card in front comes forward and the others ease back and dim, the clip moves a little slower than its frame.
+   Dec 8 (Berley: smoother, more logical): no more ink drop. One motion, the Apple way: the finished pill shrinks back to a dot while it fades from ink to grey,
+   the next dot grows into the pill at the same time (same 0.5 s curve), and its progress fills inside it, never wider than the pill. */
 #highlights .car-bar{position:relative}
-#highlights .car-ink{position:absolute;top:18px;left:0;width:0;height:8px;border-radius:999px;background:#1D1D1F;pointer-events:none;opacity:0;z-index:2}
-#highlights .car-bar.inking .dfill{visibility:hidden}
-@media (prefers-reduced-motion:reduce){#highlights .car-ink{display:none}}
+#highlights .car-bar .dot::before{transition:background-color .5s cubic-bezier(.4,0,.2,1)}
+#highlights .car-bar .dot.was::before{background:#1D1D1F;transition:none}
+#highlights .car-bar .dfill{max-width:calc(100% - 20px)}
+@media (prefers-reduced-motion:reduce){#highlights .car-bar .dot,#highlights .car-bar .dot::before{transition:none!important}}
