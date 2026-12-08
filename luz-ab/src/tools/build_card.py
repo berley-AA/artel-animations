@@ -148,7 +148,9 @@ def cases(copy, lang):
     s = copy['trust.9'][lang]
     sec = s[s.index('<section class="aa-cases"'):s.index('</section>') + len('</section>')]
     sec = sec.replace('<section class="aa-cases"', '<section id="process" class="aa-cases"', 1).replace(' data-m="up"', '').replace('src="assets/', 'src="' + CASES_URL)
-    assert 'assets/' not in sec.replace(CASES_URL, '') and 'data-m' not in sec
+    # Dec 7 (Berley): no "Read their story" line on the homepage cards; the whole card is still the link to the story
+    sec = sec.replace('<span>Read their story</span>', '').replace('<span>Lire leur histoire</span>', '')
+    assert 'assets/' not in sec.replace(CASES_URL, '') and 'data-m' not in sec and 'their story' not in sec and 'leur histoire' not in sec
     return sec
 CASES_JS = r'''
 (function(){function swap(){var old=document.getElementById("process");if(!old||old.classList.contains("aa-cases")){if(!old&&(swap.n=(swap.n||0)+1)<60)setTimeout(swap,150);return;}
