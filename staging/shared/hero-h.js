@@ -49,7 +49,7 @@
   }
   /* edges: same lines as the navbar (logo on the left, Login on the right) */
   function edges(){var nb=document.querySelector('.navbar');if(!nb||innerWidth<992)return null;
-    var br=nb.querySelector('.w-nav-brand img')||nb.querySelector('.w-nav-brand');var as=[].filter.call(nb.querySelectorAll('a'),function(a){return a.offsetWidth>0&&/log\s*in|connexion/i.test(a.textContent)});
+    var br=nb.querySelector('.w-nav-brand img')||nb.querySelector('.w-nav-brand');var as=[].filter.call(nb.querySelectorAll('a'),function(a){return a.offsetWidth>0&&(/app\.artelagency\.com/.test(a.href)||/log\s*in|connexion/i.test(a.textContent))});
     if(!br)return null;var l=br.getBoundingClientRect().left,r=as.length?as[as.length-1].getBoundingClientRect().right:innerWidth-40;if(l<=0)return null;return {l:l,r:document.documentElement.clientWidth-r}}
   /* one font size for both lines: the longest line fills the width, the other is justified to the same width */
   function fit(sec){var h=sec.querySelector('.hh-h1');if(!h)return;
