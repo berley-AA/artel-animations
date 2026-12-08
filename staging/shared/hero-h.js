@@ -1,0 +1,65 @@
+/* HERO H (Dec 7, 2026, Berley) · STAGING TRIAL
+   Flow H from the Homepage Motion Preview, as the homepage hero only: giant justified headline
+   (bold and light words), the two sub lines and the buttons in one row, the photo underneath.
+   Rounded corners on the photo and the buttons. The site navbar stays (H's own label strip is left out).
+   Copy is today's hero copy (EN + FR). Everything else on the page is untouched.
+   Undo: set Home's ArtelLoopEnd15 back to 1.0.1 and publish staging. */
+(function(){
+  if(!/^\/(fr-ca\/?)?$/.test(location.pathname))return;
+  var FR=/^\/fr-ca/.test(location.pathname);
+  var T=FR?{l:[[['Dirigez',1],['l’entreprise.',1]],[['Arrêtez',0],['d’être',0],['l’entreprise.',1]]],
+            s:['Des agents IA qui répondent, soumissionnent et réservent.','Des logiciels qui aident votre équipe à vendre plus.'],
+            b:'Voir si je me qualifie',g:'Voir les résultats'}
+          :{l:[[['Run',1],['the',0],['operation.',1]],[['Stop',0],['being',0],['the',0],['operation.',1]]],
+            s:['AI agents that answer, quote and book.','Software that helps your team sell more.'],
+            b:'See if I qualify',g:'See the results'};
+  var css=''+
+  'section.nx-hh{display:flex;flex-direction:column;padding:76px var(--hr,40px) 0 var(--hl,40px)!important;height:100vh;min-height:640px}'+
+  'section.nx-hh .hh-h1{margin:28px 0 0;font-weight:300;line-height:.9;letter-spacing:-.045em;color:#1A1B1F}'+
+  'section.nx-hh .hh-l{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}'+
+  'section.nx-hh .hh-h1 b{font-weight:600}'+
+  'section.nx-hh .hh-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:32px;align-items:center;margin-top:40px;flex:0 0 auto}'+
+  'section.nx-hh .hh-row p{margin:0;font-size:clamp(15px,1.25vw,22px);line-height:1.35;font-weight:500;color:#1A1B1F}'+
+  'section.nx-hh .hh-btns{display:flex;gap:12px;justify-self:end}'+
+  'html body section.nx-hh a.nx-btn.hh-btn{border-radius:999px!important;height:48px;padding:0 24px;font-size:16px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap}'+
+  'html body section.nx-hh a.hh-o{background:#FF7B00;color:#1D1D1F!important}'+
+  'html body section.nx-hh a.hh-g{background:transparent;border:1px solid rgba(26,27,31,.35);color:#1A1B1F!important}'+
+  'html body section.nx-hh a.nx-btn.hh-btn:focus-visible{outline:2px solid #1A1B1F;outline-offset:3px}'+
+  'section.nx-hh .hh-ph{position:relative;margin:40px 0 40px;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:24px;background:#3A342E}'+
+  'section.nx-hh .hh-ph .nx-img{object-position:55% 34%}'+
+  '@media(max-width:991px){section.nx-hh{height:auto;min-height:100svh;padding:88px 20px 32px!important}'+
+   'section.nx-hh .hh-l{white-space:normal;text-align:left;text-align-last:left}'+
+   'section.nx-hh .hh-h1{font-size:clamp(44px,13vw,96px)!important;line-height:.95}'+
+   'section.nx-hh .hh-row{grid-template-columns:1fr;row-gap:12px;margin-top:28px}'+
+   'section.nx-hh .hh-btns{justify-self:start;flex-wrap:wrap;margin-top:8px}'+
+   'section.nx-hh .hh-ph{margin:28px 0 0;height:44vh;flex:0 0 auto;border-radius:20px}}';
+  var st=document.createElement('style');st.id='aaHeroH';st.textContent=css;document.head.appendChild(st);
+  function line(ws){return '<span class="hh-l">'+ws.map(function(w){return w[1]?'<b>'+w[0]+'</b>':w[0]}).join(' ')+'</span>'}
+  function build(sec){
+    if(sec.classList.contains('nx-hh'))return;
+    var img=sec.querySelector('.nx-img');if(!img)return;
+    sec.classList.remove('nx-d');sec.classList.add('nx-hh');
+    sec.innerHTML='<div role="heading" aria-level="1" class="hh-h1 rv" style="--d:.3s">'+line(T.l[0])+line(T.l[1])+'</div>'+
+      '<div class="hh-row"><p class="rv" style="--d:.55s">'+T.s[0]+'</p><p class="rv" style="--d:.62s">'+T.s[1]+'</p>'+
+      '<div class="hh-btns rv" style="--d:.7s"><a class="nx-btn hh-btn hh-o" href="#cta-chatbot">'+T.b+'</a><a class="nx-btn hh-btn hh-g" href="#selected-work">'+T.g+'</a></div></div>'+
+      '<div class="hh-ph rvc" style="--d:.4s">'+img.outerHTML+'</div>';
+    fit(sec);
+  }
+  /* edges: same lines as the navbar (logo on the left, Login on the right) */
+  function edges(){var nb=document.querySelector('.navbar');if(!nb||innerWidth<992)return null;
+    var br=nb.querySelector('.w-nav-brand img')||nb.querySelector('.w-nav-brand');var as=[].filter.call(nb.querySelectorAll('a'),function(a){return a.offsetWidth>0&&/log\s*in|connexion/i.test(a.textContent)});
+    if(!br)return null;var l=br.getBoundingClientRect().left,r=as.length?as[as.length-1].getBoundingClientRect().right:innerWidth-40;if(l<=0)return null;return {l:l,r:document.documentElement.clientWidth-r}}
+  /* one font size for both lines: the longest line fills the width, the other is justified to the same width */
+  function fit(sec){var h=sec.querySelector('.hh-h1');if(!h)return;
+    if(innerWidth<992){h.style.fontSize='';sec.style.removeProperty('--hl');sec.style.removeProperty('--hr');return}
+    if(!sec.closest('#aa-loop')){var e=edges();if(e){sec.style.setProperty('--hl',Math.round(e.l)+'px');sec.style.setProperty('--hr',Math.round(e.r)+'px')}}
+    var W=h.clientWidth;if(!W)return;h.style.fontSize='100px';
+    var m=0;[].forEach.call(h.querySelectorAll('.hh-l'),function(l){l.style.display='inline-block';l.style.textAlignLast='left';m=Math.max(m,l.scrollWidth);l.style.display='';l.style.textAlignLast=''});
+    if(m)h.style.fontSize=(100*W/m*0.995).toFixed(2)+'px'}
+  function run(){[].forEach.call(document.querySelectorAll('section.nx-d.nx-hero, #hero.nx-d'),build)}
+  function refit(){[].forEach.call(document.querySelectorAll('section.nx-hh'),fit)}
+  var mo=new MutationObserver(run);mo.observe(document.documentElement,{childList:true,subtree:true});
+  setTimeout(function(){mo.disconnect()},20000);run();
+  addEventListener('resize',function(){clearTimeout(refit.t);refit.t=setTimeout(refit,120)},{passive:true});
+  addEventListener('load',refit);if(document.fonts)document.fonts.ready.then(refit);
+})();
