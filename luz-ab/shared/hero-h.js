@@ -2,16 +2,16 @@
    Flow H from the Homepage Motion Preview, as the homepage hero only: giant justified headline
    (bold and light words), the two sub lines and the buttons in one row, the photo underneath.
    Rounded corners on the photo and the buttons. The site navbar stays (H's own label strip is left out).
-   Copy is today's hero copy (EN + FR). Everything else on the page is untouched.
+   Headline: Berley's original "AI agents and software that grow your business." (Dec 7). FR wording is a proposal waiting for his OK. Everything else on the page is untouched.
    Undo: set Home's ArtelLoopEnd15 back to 1.0.1 and publish staging. */
 (function(){
   if(!/^\/(fr-ca\/?)?$/.test(location.pathname))return;
   var FR=/^\/fr-ca/.test(location.pathname);
-  var T=FR?{l:[[['Dirigez',1],['l’entreprise.',1]],[['Arrêtez',0],['d’être',0],['l’entreprise.',1]]],
-            s:['Des agents IA qui répondent, soumissionnent et réservent.','Des logiciels qui aident votre équipe à vendre plus.'],
+  var T=FR?{l:[[['Des',0],['agents IA',1],['et',0],['des',0],['logiciels',1]],[['qui',0],['font',0],['croître',0],['votre',0],['entreprise.',0]]],
+            s:['Des agents qui répondent, soumissionnent et réservent.','Des logiciels qui aident votre équipe à vendre plus.'],
             b:'Voir si je me qualifie',g:'Voir les résultats'}
-          :{l:[[['Run',1],['the',0],['operation.',1]],[['Stop',0],['being',0],['the',0],['operation.',1]]],
-            s:['AI agents that answer, quote and book.','Software that helps your team sell more.'],
+          :{l:[[['AI agents',1],['and',0],['software',1]],[['that',0],['grow',0],['your',0],['business.',0]]],
+            s:['Agents that answer, quote and book.','Software that helps your team sell more.'],
             b:'See if I qualify',g:'See the results'};
   var css=''+
   'section.nx-hh{display:flex;flex-direction:column;padding:76px var(--hr,40px) 0 var(--hl,40px)!important;height:100vh;min-height:640px}'+
@@ -34,7 +34,7 @@
    'section.nx-hh .hh-btns{justify-self:start;flex-wrap:wrap;margin-top:8px}'+
    'section.nx-hh .hh-ph{margin:28px 0 0;height:44vh;flex:0 0 auto;border-radius:20px}}';
   var st=document.createElement('style');st.id='aaHeroH';st.textContent=css;document.head.appendChild(st);
-  function line(ws){return '<span class="hh-l">'+ws.map(function(w){return w[1]?'<b>'+w[0]+'</b>':w[0]}).join(' ')+'</span>'}
+  function line(ws){return '<span class="hh-l">'+ws.map(function(w){return w[1]?'<b>'+w[0].replace(/ /g,'\u00a0')+'</b>':w[0]}).join(' ')+'</span>'}
   function build(sec){
     if(sec.classList.contains('nx-hh'))return;
     var img=sec.querySelector('.nx-img');if(!img)return;
