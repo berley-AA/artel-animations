@@ -15,17 +15,17 @@
             b:'See if I qualify',g:'See the results'};
   var css=''+
   'html body section.nx-hh,html body section#hero.nx-hh{display:flex;flex-direction:column;padding:76px var(--hr,40px) 0 var(--hl,40px)!important;height:100vh!important;min-height:640px!important;max-height:none!important}'+
-  'section.nx-hh .hh-h1{margin:28px 0 0;font-weight:300;line-height:.9;letter-spacing:-.045em;color:#1A1B1F}'+
-  'section.nx-hh .hh-l{display:block;white-space:nowrap;text-align:justify;text-align-last:justify}'+
+  'section.nx-hh .hh-h1{margin:20px 0 0;font-weight:300;line-height:.9;letter-spacing:-.045em;color:#1A1B1F}'+
+  'section.nx-hh .hh-l{display:block;white-space:nowrap}'+
   'section.nx-hh .hh-h1 b{font-weight:600}'+
-  'section.nx-hh .hh-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:32px;align-items:center;margin-top:40px;flex:0 0 auto}'+
-  'section.nx-hh .hh-row p{margin:0;font-size:clamp(15px,1.25vw,22px);line-height:1.35;font-weight:500;color:#1A1B1F}'+
+  'section.nx-hh .hh-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:32px;align-items:center;margin-top:28px;flex:0 0 auto}'+
+  'section.nx-hh .hh-row p{margin:0;font-size:clamp(15px,1.1vw,19px);line-height:1.35;font-weight:500;color:#1A1B1F}'+
   'section.nx-hh .hh-btns{display:flex;gap:12px;justify-self:end}'+
   'html body section.nx-hh a.nx-btn.hh-btn{border-radius:999px!important;height:48px;padding:0 24px;font-size:16px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap}'+
   'html body section.nx-hh a.hh-o{background:#FF7B00;color:#1D1D1F!important}'+
   'html body section.nx-hh a.hh-g{background:transparent;border:1px solid rgba(26,27,31,.35);color:#1A1B1F!important}'+
   'html body section.nx-hh a.nx-btn.hh-btn:focus-visible{outline:2px solid #1A1B1F;outline-offset:3px}'+
-  'section.nx-hh .hh-ph{position:relative;margin:40px 0 40px;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:24px;background:#3A342E}'+
+  'section.nx-hh .hh-ph{position:relative;margin:28px 0 32px;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:24px;background:#3A342E}'+
   'section.nx-hh .hh-ph .nx-img{object-position:55% 34%}'+
   '@media(max-width:991px){html body section.nx-hh,html body section#hero.nx-hh{height:auto!important;min-height:100svh!important;padding:88px 20px 32px!important}'+
    'section.nx-hh .hh-l{white-space:normal;text-align:left;text-align-last:left}'+
@@ -55,7 +55,8 @@
     if(!sec.closest('#aa-loop')){var e=edges();if(e){sec.style.setProperty('--hl',Math.round(e.l)+'px');sec.style.setProperty('--hr',Math.round(e.r)+'px')}}
     var W=h.clientWidth;if(!W)return;h.style.fontSize='100px';
     var m=0;[].forEach.call(h.querySelectorAll('.hh-l'),function(l){l.style.display='inline-block';l.style.textAlignLast='left';m=Math.max(m,l.scrollWidth);l.style.display='';l.style.textAlignLast=''});
-    if(m)h.style.fontSize=(100*W/m*0.995).toFixed(2)+'px'}
+    /* Dec 7: smaller than full width (cap at 9.5% of the screen height) so the photo gets the room */
+    if(m)h.style.fontSize=Math.min(100*W/m*0.995,innerHeight*0.095).toFixed(2)+'px'}
   function run(){[].forEach.call(document.querySelectorAll('section.nx-d.nx-hero, #hero.nx-d'),build)}
   function refit(){[].forEach.call(document.querySelectorAll('section.nx-hh'),fit)}
   var mo=new MutationObserver(run);mo.observe(document.documentElement,{childList:true,subtree:true});
