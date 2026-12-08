@@ -14,18 +14,18 @@
   /* ---------- the stores ---------- */
   var S = {
     mw: { real: 1, orb: '#EC2E33', bub: '#2B2B2B', ink: '#FFFFFF', acc: '#D3262B',
-      en: { tab: 'Montreal Weights', who: 'Ava · Montreal Weights', tag: 'Real client', cap: 'Real conversation · Montreal Weights, 2026',
+      en: { tab: 'Montreal Weights', who: 'Ava · Montreal Weights', tag: 'Real client', cap: '',
         q: 'Setting up a basement gym with a 7 ft ceiling. Should I get the Ascend Power Cage 3.0 or the compact squat rack?',
         a: ['For a 7 ft ceiling, the **Ascend Compact Squat Rack** is the safer choice. It adjusts from **37 to 55 inches**, holds **500 lbs**, and includes safety arms and plate storage.'],
         card: ['Ascend Compact Squat Rack', [['Height', '37 to 55 in'], ['Holds', '500 lbs'], ['Includes', 'Safety arms']]] },
-      fr: { tab: 'Montreal Weights', who: 'Ava · Montreal Weights', tag: 'Vrai client', cap: 'Vraie conversation, en anglais · Montreal Weights, 2026',
+      fr: { tab: 'Montreal Weights', who: 'Ava · Montreal Weights', tag: 'Vrai client', cap: '',
         card: ['Ascend Compact Squat Rack', [['Hauteur', '37 à 55 po'], ['Charge', '500 lb'], ['Inclus', 'Bras de sécurité']]] } },
     nordik: { real: 1, draft: 1, orb: ['#C9BFA6', '#3E5443'], bub: '#282D27', ink: '#F2F1EA', acc: '#3E5443',
-      en: { tab: 'Nordik Recovery', who: 'Sales assistant · Nordik Recovery', tag: 'Real client', cap: 'Real conversation · Nordik Recovery sales team, 2026', dr: 'Draft reply · ready to send', copy: 'Copy', copied: 'Copied',
+      en: { tab: 'Nordik Recovery', who: 'Sales assistant · Nordik Recovery', tag: 'Real client', cap: '', dr: 'Draft reply · ready to send', copy: 'Copy', copied: 'Copied',
         q: 'What is the internal height of the 2 person outdoor sauna? I’m 6ft 2.',
         a: ['The internal height of the 2-3 Person Sanctuary Outdoor Sauna is **200cm**, which is approximately **6 ft 7 in**.', 'At 6 ft 2, you’ll have plenty of headroom to stand up comfortably inside.'],
         card: ['Sanctuary Outdoor Sauna', [['Inside height', '200 cm · 6 ft 7'], ['Customer', '6 ft 2'], ['Headroom', 'Stands up inside']]] },
-      fr: { tab: 'Nordik Recovery', who: 'Assistant de vente · Nordik Recovery', tag: 'Vrai client', cap: 'Vraie conversation, en anglais · équipe de vente Nordik Recovery, 2026', dr: 'Réponse prête à envoyer', copy: 'Copier', copied: 'Copié',
+      fr: { tab: 'Nordik Recovery', who: 'Assistant de vente · Nordik Recovery', tag: 'Vrai client', cap: '', dr: 'Réponse prête à envoyer', copy: 'Copier', copied: 'Copié',
         card: ['Sauna extérieur Sanctuary', [['Hauteur intérieure', '200 cm · 6 pi 7'], ['Client', '6 pi 2'], ['Espace', 'Debout à l’intérieur']]] } },
     ling: { orb: '#B0102B', bub: '#B0102B', ink: '#FFFFFF', acc: '#B0102B',
       en: { tab: 'Lingerie', who: 'Luz · Lingerie store', tag: 'Example store', cap: 'Example store · fictional',
@@ -251,7 +251,7 @@
   }
   function render(k, instant) {
     var s = S[k], L = lang(), D = s[L];
-    el['ls-dot'].style.backgroundColor = Array.isArray(s.orb) ? s.orb[1] : s.orb; el['ls-who'].textContent = D.who; el['ls-cap'].textContent = D.cap;
+    el['ls-dot'].style.backgroundColor = Array.isArray(s.orb) ? s.orb[1] : s.orb; el['ls-who'].textContent = D.who; el['ls-cap'].textContent = D.cap; el['ls-cap'].hidden = !D.cap; /* Dec 8 (Berley): no caption under the real client chats; example stores keep their 'fictional' label */
     el.send.style.backgroundColor = s.bub; el.ph.textContent = D.ph || 'Message'; el.comp.setAttribute('aria-label', L === 'fr' ? 'Écrire à Luz' : 'Talk to Luz');
     el.comp.classList.remove('typing', 'sent'); el.txt.textContent = '';
     var html = '<div class="ls-b q" style="background:' + s.bub + ';color:' + s.ink + '">' + esc(D.q) + '</div><div class="ls-typing" aria-label="' + TX[L].typing + '"><i></i><i></i><i></i></div>', streams = [];
