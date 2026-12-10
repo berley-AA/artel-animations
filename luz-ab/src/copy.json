@@ -129,12 +129,6 @@
   "en": "<section id=\"highlights\" aria-label=\"Watch Luz work\" style=\"padding: clamp(72px, 10vh, 120px) 0 clamp(56px, 8vh, 96px); box-sizing: border-box;\">",
   "fr": "<section id=\"highlights\" aria-label=\"Voyez Luz à l’œuvre\" style=\"padding: clamp(72px, 10vh, 120px) 0 clamp(56px, 8vh, 96px); box-sizing: border-box;\">"
  },
- "why.12": {
-  "en": "Measured at Montreal Weights in November 2026. Voiceflow data; satisfaction scored by AI.",
-  "fr": "Mesuré chez Montreal Weights en novembre 2026. Données Voiceflow; satisfaction notée par l’IA.",
-  "en-bf": "",
-  "fr-bf": ""
- },
  "highlights.1": {
   "en": "Watch Luz work.",
   "fr": "Voyez Luz à l’œuvre."
