@@ -90,30 +90,32 @@
   "fr": "À 23 h, un dimanche, entre deux commandes. Luz prend ces <span style=\"white-space:nowrap\">questions-là</span>, et l’entreprise n’a plus à vous attendre."
  },
  "why.5": {
-  "en": "of questions arrive after closing",
-  "fr": "des questions arrivent après la fermeture"
+  "en": "per ticket the AI solves",
+  "fr": "par demande réglée par l’IA",
+  "en-bf": "of questions arrive after closing",
+  "fr-bf": "des questions arrivent après la fermeture"
  },
  "why.6": {
-  "en": "15,000+",
-  "fr": "15&nbsp;000+",
+  "en": "5 days → 3 s",
+  "fr": "5&nbsp;jours → 3&nbsp;s",
   "en-bf": "<small class=\"pre\">Under</small> 1 week",
   "fr-bf": "1 semaine"
  },
  "why.7": {
-  "en": "customer conversations",
-  "fr": "conversations avec des clients",
+  "en": "reply time",
+  "fr": "délai de réponse",
   "en-bf": "from first call to live",
   "fr-bf": "ou moins, du premier appel à la mise en ligne"
  },
  "why.8": {
-  "en": "3 s",
-  "fr": "3&nbsp;s",
+  "en": "4.5/5",
+  "fr": "4,5/5",
   "en-bf": "3 in 4",
   "fr-bf": "3 sur 4"
  },
  "why.9": {
-  "en": "average first reply",
-  "fr": "première réponse, en moyenne",
+  "en": "satisfaction when the AI solves it",
+  "fr": "satisfaction quand l’IA règle la demande",
   "en-bf": "chats end without a live agent",
   "fr-bf": "conversations se règlent sans agent humain"
  },
@@ -128,8 +130,8 @@
   "fr": "<section id=\"highlights\" aria-label=\"Voyez Luz à l’œuvre\" style=\"padding: clamp(72px, 10vh, 120px) 0 clamp(56px, 8vh, 96px); box-sizing: border-box;\">"
  },
  "why.12": {
-  "en": "Measured at Montreal Weights, where Luz has answered since 2024.",
-  "fr": "Mesuré chez Montreal Weights, où Luz répond depuis 2024.",
+  "en": "Measured at Montreal Weights in November 2026. Voiceflow data; satisfaction scored by AI.",
+  "fr": "Mesuré chez Montreal Weights en novembre 2026. Données Voiceflow; satisfaction notée par l’IA.",
   "en-bf": "",
   "fr-bf": ""
  },
@@ -870,12 +872,10 @@
   "en": "<a href=\"https://app.artelagency.com\" class=\"navlinks aa-roll\" aria-label=\"Login\" style=\"text-decoration: none; color: #1D1D1F; font-size: 14px;\"><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.000s;\"><span class=\"aa-l-t aa-l-t1\">L</span><span class=\"aa-l-t aa-l-t2\">L</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.045s;\"><span class=\"aa-l-t aa-l-t1\">o</span><span class=\"aa-l-t aa-l-t2\">o</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.090s;\"><span class=\"aa-l-t aa-l-t1\">g</span><span class=\"aa-l-t aa-l-t2\">g</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.135s;\"><span class=\"aa-l-t aa-l-t1\">i</span><span class=\"aa-l-t aa-l-t2\">i</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.180s;\"><span class=\"aa-l-t aa-l-t1\">n</span><span class=\"aa-l-t aa-l-t2\">n</span></span></span></a>",
   "fr": "<a href=\"https://app.artelagency.com\" class=\"navlinks aa-roll\" aria-label=\"Connexion\" style=\"text-decoration: none; color: #1D1D1F; font-size: 14px;\"><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.000s;\"><span class=\"aa-l-t aa-l-t1\">C</span><span class=\"aa-l-t aa-l-t2\">C</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.045s;\"><span class=\"aa-l-t aa-l-t1\">o</span><span class=\"aa-l-t aa-l-t2\">o</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.090s;\"><span class=\"aa-l-t aa-l-t1\">n</span><span class=\"aa-l-t aa-l-t2\">n</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.135s;\"><span class=\"aa-l-t aa-l-t1\">n</span><span class=\"aa-l-t aa-l-t2\">n</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.180s;\"><span class=\"aa-l-t aa-l-t1\">e</span><span class=\"aa-l-t aa-l-t2\">e</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.225s;\"><span class=\"aa-l-t aa-l-t1\">x</span><span class=\"aa-l-t aa-l-t2\">x</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.270s;\"><span class=\"aa-l-t aa-l-t1\">i</span><span class=\"aa-l-t aa-l-t2\">i</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.315s;\"><span class=\"aa-l-t aa-l-t1\">o</span><span class=\"aa-l-t aa-l-t2\">o</span></span></span><span class=\"aa-l\" aria-hidden=\"true\"><span class=\"aa-l-cont\" style=\"transition-delay: 0.360s;\"><span class=\"aa-l-t aa-l-t1\">n</span><span class=\"aa-l-t aa-l-t2\">n</span></span></span></a>"
  },
- "proof.1": {
-  "en": "<div class=\"lz-pf l\"><div><b>5 days → 3 s</b><span>Reply time</span></div><div><b>$5 → 15¢</b><span>Per ticket the AI solves</span></div><small>Montreal Weights, Nov 2026. Voiceflow data; satisfaction scored by AI.</small></div><div class=\"lz-pf r\"><div><b>4.5/5</b><span>Satisfaction when the AI solves it</span></div><div><b>890</b><span>Conversations in November</span></div></div>",
-  "fr": "<div class=\"lz-pf l\"><div><b>5 jours → 3 s</b><span>Délai de réponse</span></div><div><b>5 $ → 0,15 $</b><span>Par demande réglée par l’IA</span></div><small>Montreal Weights, nov. 2026. Données Voiceflow; satisfaction notée par IA.</small></div><div class=\"lz-pf r\"><div><b>4,5/5</b><span>Satisfaction quand l’IA règle</span></div><div><b>890</b><span>Conversations en novembre</span></div></div>"
- },
- "proof.2": {
-  "en": "<div class=\"lz-pm\"><div><b>5 days → 3 s</b><span>Reply time</span></div><div><b>$5 → 15¢</b><span>Per ticket the AI solves</span></div><div><b>4.5/5</b><span>Satisfaction when the AI solves it</span></div><div><b>890</b><span>Conversations in November</span></div><small>Montreal Weights, Nov 2026. Voiceflow data; satisfaction scored by AI.</small></div>",
-  "fr": "<div class=\"lz-pm\"><div><b>5 jours → 3 s</b><span>Délai de réponse</span></div><div><b>5 $ → 0,15 $</b><span>Par demande réglée par l’IA</span></div><div><b>4,5/5</b><span>Satisfaction quand l’IA règle</span></div><div><b>890</b><span>Conversations en novembre</span></div><small>Montreal Weights, nov. 2026. Données Voiceflow; satisfaction notée par IA.</small></div>"
+ "why.4": {
+  "en": "$5 → 15¢",
+  "fr": "5&nbsp;$ → 0,15&nbsp;$",
+  "en-bf": "59%",
+  "fr-bf": "59%"
  }
 }
