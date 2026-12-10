@@ -179,10 +179,10 @@
     '#luzShow .ls-fact.on{opacity:1;transform:none}#luzShow .ls-fact p{margin:0 0 8px;font-weight:600;font-size:14px}#luzShow .ls-fact div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid rgba(29,29,31,.08)}#luzShow .ls-fact span:first-child{color:#6E6E73}#luzShow .ls-fact span:last-child{font-weight:600;text-align:right}' +
     '#luzShow .ls-cap{font-size:12px;color:#6E6E73;min-height:1.4em;text-align:center}' +
     '#luzShow .ls-tabs{margin:clamp(28px,4vh,44px) auto 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:1240px}' +
-    '#luzShow .ls-tab{position:relative;overflow:hidden;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(29,29,31,.14);background:#FFFFFF;color:#1D1D1F;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .3s ease}' +
+    '#luzShow .ls-tab{position:relative;overflow:hidden;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #D2D2D7;background:#FFFFFF;color:#1D1D1F;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .3s ease}' +
     '#luzShow .ls-tab i{width:8px;height:8px;border-radius:50%;flex:none}#luzShow .ls-tab span{position:relative}' +
-    '#luzShow .ls-tab b{position:absolute;left:0;top:0;bottom:0;width:0;opacity:.13;pointer-events:none}#luzShow .ls-tab.on{border-color:rgba(29,29,31,.4)}' +
-    '#luzShow .ls-tab:focus-visible{outline:2px solid #1D1D1F;outline-offset:2px}' +
+    '#luzShow .ls-tab b{position:absolute;left:0;top:0;bottom:0;width:0;opacity:.13;pointer-events:none}#luzShow .ls-tab.on{border:2px solid #1D1D1F;padding:0 15px;font-weight:500}#luzShow .ls-tab span{display:inline-grid}#luzShow .ls-tab span::after{content:attr(data-t);font-weight:500;height:0;visibility:hidden;overflow:hidden}' +
+    '#luzShow .ls-tab:focus{outline:none}#luzShow .ls-tab:focus-visible{outline:2px solid #1D1D1F;outline-offset:3px}' +
     '@media (max-width:600px){#luzShow .ls-prod{width:100%;gap:10px;padding-right:12px}#luzShow .ls-pimg{width:48px;height:48px;border-radius:10px}#luzShow .ls-ptx{overflow:hidden}#luzShow .ls-ptx i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}' +
     '@media (max-width:860px){#luzShow .ls-stage{grid-template-columns:1fr;min-height:0;gap:0;margin-top:16px;perspective:none}#luzShow .ls-orb{height:clamp(140px,19vh,190px);margin:0 0 20px}#luzShow .ls-right{transform:none}#luzShow .ls-side{margin:16px 0 0;transform:scale(.94);justify-content:center}' +
     '#luzShow .ls-tabs{flex-wrap:wrap;justify-content:center;gap:6px;padding:0 4px}#luzShow .ls-tab{flex:none}}' +
@@ -204,6 +204,10 @@
       '<div class="ls-cap"></div></div><div class="ls-side"><div class="ls-fact"></div></div></div><div class="ls-tabs" role="tablist"></div></div>';
     ['ls-label', 'ls-sub', 'ls-orb', 'ls-dot', 'ls-who', 'ls-body', 'ls-fact', 'ls-cap', 'ls-tabs'].forEach(function (c) { el[c] = sec.querySelector('.' + c); });
     el.h2 = sec.querySelector('h2'); el.cv = sec.querySelector('canvas'); el.tabs = el['ls-tabs']; el.msgs = sec.querySelector('.ls-msgs'); el.comp = sec.querySelector('.ls-comp'); el.txt = sec.querySelector('.ls-txt'); el.ph = sec.querySelector('.ls-ph'); el.send = sec.querySelector('.ls-send');
+    /* Dec 9 (Berley): the picked pill is medium weight; each label carries its own text in data-t so the pill keeps the bold width either way
+       (nothing beside it moves). The language switch rewrites the labels, so the copy follows them. */
+    var syncT = function () { [].forEach.call(el.tabs.querySelectorAll('.ls-tab span'), function (s) { var v = s.textContent; if (s.getAttribute('data-t') !== v) s.setAttribute('data-t', v); }); };
+    if (window.MutationObserver) new MutationObserver(syncT).observe(el.tabs, { childList: true, subtree: true, characterData: true });
     el.tabs.addEventListener('click', function (e) { var b = e.target.closest('.ls-tab'); if (!b) return; go(+b.getAttribute('data-i'), true); });
     texts(); return true;
   }
@@ -212,7 +216,7 @@
     el['ls-label'].textContent = T.label; el.h2.textContent = T.h; el['ls-sub'].textContent = T.sub;
     el['ls-label'].style.display = T.label ? '' : 'none'; el['ls-sub'].style.display = T.sub ? '' : 'none';
     el.tabs.innerHTML = order.map(function (k, i) { var s = S[k], c = Array.isArray(s.orb) ? 'linear-gradient(135deg,' + s.orb[0] + ',' + s.orb[1] + ')' : s.orb;
-      return '<button type="button" role="tab" class="ls-tab' + (i === idx ? ' on' : '') + '" data-i="' + i + '" aria-selected="' + (i === idx) + '"><b style="background:' + s.acc + '"></b><i style="background:' + c + '"></i><span>' + esc(s[L].tab) + '</span></button>'; }).join('');
+      return '<button type="button" role="tab" class="ls-tab' + (i === idx ? ' on' : '') + '" data-i="' + i + '" aria-selected="' + (i === idx) + '"><b style="background:' + s.acc + '"></b><i style="background:' + c + '"></i><span data-t="' + esc(s[L].tab) + '">' + esc(s[L].tab) + '</span></button>'; }).join('');
   }
 
   /* ---------- orb ---------- */
