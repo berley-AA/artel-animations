@@ -32,18 +32,6 @@
         "location": "header"
       },
       {
-        "script": "ArtelFooterFr@1.0.0",
-        "location": "footer"
-      },
-      {
-        "script": "ArtelFooterRoll@1.1.0",
-        "location": "footer"
-      },
-      {
-        "script": "ArtelNavRoll@1.0.1",
-        "location": "footer"
-      },
-      {
         "script": "ArtelLangHover@1.0.0",
         "location": "footer"
       },
@@ -61,6 +49,18 @@
       },
       {
         "script": "ArtelFooterClock@1.13.0",
+        "location": "footer"
+      },
+      {
+        "script": "ArtelNavRoll@1.0.2",
+        "location": "footer"
+      },
+      {
+        "script": "ArtelFooterRoll@1.2.0",
+        "location": "footer"
+      },
+      {
+        "script": "ArtelFooterFr@1.1.0",
         "location": "footer"
       }
     ]
