@@ -9,12 +9,13 @@
  on those widths. Additive: delete this block to revert.
  v3: logos are CSS masks (crisp, no filters); open-state pill = Figma spec.
  v3.1: logo colour pinned to white/black — immune to the global .w--current orange.
+ v3.2 (Dec 12): the logos are the black SVG files as plain images. iPhone Safari did not draw the masks (Berley saw only the menu icon).
 ================================================================ -->
 <style>{{> pages/site/footer/06-artel-mobile-nav-v3-1-aug-25.css}}</style>
 <header class="an-header">
   <div class="an-capsule">
-    <a class="an-logo" href="/" aria-label="Artel home"><span class="an-mask" aria-hidden="true"></span></a>
-    <a class="an-wordmark" href="/" aria-label="Artel"><span class="an-mask" aria-hidden="true"></span></a>
+    <a class="an-logo" href="/" aria-label="Artel home"><img src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27/6a8e14492ddb283e245bbaaf_LOGO.svg" alt="" width="24" height="24"></a>
+    <a class="an-wordmark" href="/" aria-label="Artel"><img src="https://cdn.prod.website-files.com/68bf9e7489e7a893477eea27/68c314cd2f42189dbde75934_Txt%20Logo%20Artel.svg" alt="" width="87" height="20"></a>
     <button class="an-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="an-panel">
       <span class="an-burger" aria-hidden="true"><span class="an-bar t"><i></i><i></i></span><span class="an-bar m"><i></i><i></i></span><span class="an-bar b"><i></i><i></i></span></span>
     </button>

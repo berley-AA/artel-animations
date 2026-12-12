@@ -60,7 +60,7 @@
         "location": "footer"
       },
       {
-        "script": "NavFrame40@1.0.3",
+        "script": "NavFrame40@1.0.2",
         "location": "header"
       }
     ]
