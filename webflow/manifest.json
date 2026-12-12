@@ -36,10 +36,6 @@
         "location": "footer"
       },
       {
-        "script": "NavFrame40@1.0.2",
-        "location": "header"
-      },
-      {
         "script": "ArtelFixLoader2@1.1.0",
         "location": "footer"
       },
@@ -62,6 +58,10 @@
       {
         "script": "ArtelFooterFr@1.1.0",
         "location": "footer"
+      },
+      {
+        "script": "NavFrame40@1.0.3",
+        "location": "header"
       }
     ]
   },
