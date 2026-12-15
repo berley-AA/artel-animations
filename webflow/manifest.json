@@ -8,10 +8,6 @@
         "location": "header"
       },
       {
-        "script": "ArtelMission@1.0.0",
-        "location": "footer"
-      },
-      {
         "script": "ArtelGridOverlay@1.0.0",
         "location": "footer"
       },
@@ -62,6 +58,10 @@
       {
         "script": "NavFrame40@1.0.2",
         "location": "header"
+      },
+      {
+        "script": "ArtelMission@1.0.1",
+        "location": "footer"
       }
     ]
   },
